@@ -1,0 +1,1 @@
+=== 13:30:30 start r7_F_tw3_s1 cells/r7b_dev.py {"escape": "home", "phase_sync": true, "phase_source": "vision", "phase_mode": "behind", "trace": true, "inv_penalty": 1.0, "coherence": 1.0, "term_win": 3} first=200 seed=1

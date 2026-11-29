@@ -1,0 +1,42 @@
+=== 20:01:59 start esc_fast (wpg 8) {"escape": "home", "phase_sync": true, "phase_source": "vision", "phase_mode": "behind", "trace": true, "escape_fast": true}
+=== 20:20:35 done esc_fast: {"summary": {"episodes": 32, "mean": 1.8125, "se": 0.1450632509431439, "reached": {"1": 0.96875, "2": 0.65625, "3": 0.15625, "4": 0.03125}, "p2_given_1": 0.6774
+=== 20:20:35 start esc_d350 (wpg 8) {"escape": "home", "phase_sync": true, "phase_source": "vision", "phase_mode": "behind", "trace": true, "escape_d": 350}
+=== 20:40:37 done esc_d350: {"summary": {"episodes": 32, "mean": 1.78125, "se": 0.14711181149263697, "reached": {"1": 0.96875, "2": 0.625, "3": 0.15625, "4": 0.03125}, "p2_given_1": 0.6451
+=== 20:40:37 start esc_loss (wpg 8) {"escape": "home", "phase_sync": true, "phase_source": "vision", "phase_mode": "behind", "trace": true, "escape_loss": true}
+=== 21:00:38 done esc_loss: {"summary": {"episodes": 32, "mean": 1.9375, "se": 0.15513716615492446, "reached": {"1": 0.96875, "2": 0.6875, "3": 0.25, "4": 0.03125}, "p2_given_1": 0.7096774
+=== 21:00:38 start esc_d650 (wpg 8) {"escape": "home", "phase_sync": true, "phase_source": "vision", "phase_mode": "behind", "trace": true, "escape_d": 650}
+=== 21:24:09 done esc_d650: {"summary": {"episodes": 32, "mean": 1.875, "se": 0.16649857114566596, "reached": {"1": 0.90625, "2": 0.71875, "3": 0.21875, "4": 0.03125}, "p2_given_1": 0.7931
+=== 21:24:09 start esc_noreset (wpg 8) {"escape": "home", "phase_sync": true, "phase_source": "vision", "phase_mode": "behind", "trace": true, "escape_reset": false}
+=== 21:52:36 done esc_noreset: {"summary": {"episodes": 32, "mean": 1.875, "se": 0.16032980122637938, "reached": {"1": 0.9375, "2": 0.6875, "3": 0.21875, "4": 0.03125}, "p2_given_1": 0.733333
+=== 21:52:36 start esc_max6 (wpg 8) {"escape": "home", "phase_sync": true, "phase_source": "vision", "phase_mode": "behind", "trace": true, "escape_max": 6}
+Terminated
+=== 21:52:48 done esc_max6:   warnings.warn('resource_tracker: There appear to be %d '
+=== 21:52:48 start c7_x18_wp2 (wpg 8) {"escape": "home", "phase_sync": true, "phase_source": "vision", "phase_mode": "behind", "trace": true, "wm_context": 2}
+=== 22:22:24 done c7_x18_wp2: {"summary": {"episodes": 32, "mean": 1.53125, "se": 0.14187948515007945, "reached": {"1": 0.96875, "2": 0.4375, "3": 0.09375, "4": 0.03125}, "p2_given_1": 0.451
+=== 22:22:24 start c7_x24_anti (wpg 8) {"escape": "home", "phase_sync": true, "phase_source": "vision", "phase_mode": "behind", "trace": true, "noise_scheme": "antithetic"}
+=== 22:40:12 done c7_x24_anti: {"summary": {"episodes": 32, "mean": 1.96875, "se": 0.19304632884529338, "reached": {"1": 0.9375, "2": 0.625, "3": 0.3125, "4": 0.09375}, "p2_given_1": 0.666666
+=== 22:40:12 start c7_x17_zscore (wpg 8) {"escape": "home", "phase_sync": true, "phase_source": "vision", "phase_mode": "behind", "trace": true, "metric": "zscore"}
+=== 22:55:54 done c7_x17_zscore: {"summary": {"episodes": 32, "mean": 1.65625, "se": 0.1391895826538568, "reached": {"1": 0.96875, "2": 0.5625, "3": 0.09375, "4": 0.03125}, "p2_given_1": 0.5806
+=== 22:55:54 start c7_x29_reach (wpg 8) {"escape": "home", "phase_sync": true, "phase_source": "vision", "phase_mode": "behind", "trace": true, "reach_cost": 1.0}
+=== 23:11:34 done c7_x29_reach: {"summary": {"episodes": 32, "mean": 1.15625, "se": 0.16257364956307668, "reached": {"1": 0.75, "2": 0.3125, "3": 0.09375, "4": 0.0}, "p2_given_1": 0.4166666666
+=== 23:11:34 start c7_x13_medoid (wpg 8) {"escape": "home", "phase_sync": true, "phase_source": "vision", "phase_mode": "behind", "trace": true, "select": "medoid"}
+Terminated
+=== 23:11:51 done c7_x13_medoid: /home/mrsl/Desktop/Pascal/code/pascalteam-cis6280-final-project/runs/dev/cells/r4_dev.py sha=c956fc4b3762 kind=plan cfg={'escape': 'home', 'phase_sync': True, '
+=== 23:11:51 start c7_x68_persist (wpg 8) {"escape": "home", "phase_sync": true, "phase_source": "vision", "phase_mode": "behind", "trace": true, "noise_scheme": "persist"}
+Terminated
+=== 23:11:59 done c7_x68_persist: /home/mrsl/Desktop/Pascal/code/pascalteam-cis6280-final-project/runs/dev/cells/r4_dev.py sha=c956fc4b3762 kind=plan cfg={'escape': 'home', 'phase_sync': True, '
+=== 23:12:01 skipped c7_x68_persist (stopped at start by skip_arm.sh)
+=== 23:12:27 start c7_x23_pyramid (wpg 8) {"escape": "home", "phase_sync": true, "phase_source": "vision", "phase_mode": "behind", "trace": true, "pyramid_lag": 1}
+=== 23:39:56 done c7_x23_pyramid: {"summary": {"episodes": 32, "mean": 1.3125, "se": 0.12245390837951786, "reached": {"1": 0.9375, "2": 0.3125, "3": 0.0625, "4": 0.0}, "p2_given_1": 0.3333333333
+=== 23:39:56 start c7_x26_euler5_n32 (wpg 8) {"escape": "home", "phase_sync": true, "phase_source": "vision", "phase_mode": "behind", "trace": true, "euler_steps": 5, "n_candidates": 32}
+=== 23:54:28 done c7_x26_euler5_n32: {"summary": {"episodes": 32, "mean": 1.65625, "se": 0.1594431780169005, "reached": {"1": 0.90625, "2": 0.59375, "3": 0.125, "4": 0.03125}, "p2_given_1": 0.65517
+=== 23:54:28 start c7_x27_inv (wpg 8) {"escape": "home", "phase_sync": true, "phase_source": "vision", "phase_mode": "behind", "trace": true, "inv_penalty": 0.5}
+=== 00:10:14 done c7_x27_inv: {"summary": {"episodes": 32, "mean": 2.375, "se": 0.1781966112418093, "reached": {"1": 0.9375, "2": 0.875, "3": 0.4375, "4": 0.125}, "p2_given_1": 0.93333333333
+=== 00:10:14 start c7_x57_anchor (wpg 8) {"escape": "home", "phase_sync": true, "phase_source": "vision", "phase_mode": "behind", "trace": true, "anchor": 0.5}
+Terminated
+=== 00:10:51 done c7_x57_anchor: /home/mrsl/Desktop/Pascal/code/pascalteam-cis6280-final-project/runs/dev/cells/r4_dev.py sha=c956fc4b3762 kind=plan cfg={'escape': 'home', 'phase_sync': True, '
+=== 00:10:51 start c7_x45_servo (wpg 8) {"escape": "home", "phase_sync": true, "phase_source": "vision", "phase_mode": "behind", "trace": true, "servo": 2}
+=== 00:10:53 skipped c7_x57_anchor (stopped at start by skip_arm.sh)
+Terminated
+=== 00:11:13 done c7_x45_servo: /home/mrsl/Desktop/Pascal/code/pascalteam-cis6280-final-project/runs/dev/cells/r4_dev.py sha=c956fc4b3762 kind=plan cfg={'escape': 'home', 'phase_sync': True, '
+=== 00:11:15 skipped c7_x45_servo (stopped at start by skip_arm.sh)

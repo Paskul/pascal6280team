@@ -1,0 +1,2 @@
+=== 10:52:50 start r6_F_fs10_s1 cells/r6g_dev.py {"escape": "home", "phase_sync": true, "phase_source": "vision", "phase_mode": "behind", "trace": true, "inv_penalty": 1.0, "coherence": 1.0, "fsmooth": 1.0} first=200 seed=1
+=== 11:42:14 done r6_F_fs10_s1: 100 episodes

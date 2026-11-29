@@ -1,0 +1,2 @@
+=== 12:30:26 start r7_F_tw3_a cells/r7b_dev.py {"escape": "home", "phase_sync": true, "phase_source": "vision", "phase_mode": "behind", "trace": true, "inv_penalty": 1.0, "coherence": 1.0, "term_win": 3} first=100 seed=0 scenes=50
+=== 13:30:13 done r7_F_tw3_a: 50 episodes

@@ -1,0 +1,27 @@
+/home/mrsl/Desktop/Pascal/code/pascalteam-cis6280-final-project/runs/dev/cells/r7l_dev.py sha=e97d849b366b kind=plan cfg={'escape': 'home', 'phase_sync': True, 'phase_source': 'vision', 'phase_mode': 'behind', 'trace': True, 'inv_penalty': 1.0, 'coherence': 1.0, 'ljerk': 1.0} jobs=50 (resumed 0)
+[1/50    600s] scene 101136 ss0: placed 1 stages [324] index 7/18 agent 559.3s
+[2/50    602s] scene 101086 ss0: placed 3 stages [282, 694, 1042] index 7/21 agent 561.8s
+[3/50    605s] scene 101096 ss0: placed 2 stages [255, 594] index 3/17 agent 565.2s
+[4/50    605s] scene 101109 ss0: placed 3 stages [252, 553, 1640] index 9/18 agent 563.9s
+[5/50    607s] scene 101123 ss0: placed 1 stages [195] index 5/18 agent 565.7s
+[6/50    613s] scene 101137 ss0: placed 2 stages [315, 1013] index 11/18 agent 571.8s
+[7/50    617s] scene 101128 ss0: placed 2 stages [295, 642] index 4/17 agent 574.7s
+[8/50    618s] scene 101156 ss0: placed 3 stages [329, 780, 1223] index 9/18 agent 576.7s
+[9/50   1076s] scene 101244 ss0: placed 4 stages [236, 509, 908, 1309] index 12/17 agent 433.2s
+[10/50   1185s] scene 101180 ss0: placed 2 stages [304, 857] index 11/18 agent 550.8s
+[11/50   1196s] scene 101206 ss0: placed 2 stages [249, 622] index 8/17 agent 561.9s
+[12/50   1201s] scene 101177 ss0: placed 2 stages [289, 893] index 4/18 agent 572.7s
+[13/50   1203s] scene 101197 ss0: placed 3 stages [337, 656, 1037] index 8/21 agent 569.2s
+[14/50   1218s] scene 101235 ss0: placed 2 stages [276, 735] index 12/18 agent 576.7s
+[15/50   1218s] scene 101223 ss0: placed 3 stages [318, 671, 1087] index 13/18 agent 582.5s
+[16/50   1222s] scene 101241 ss0: placed 2 stages [321, 719] index 12/18 agent 576.4s
+[17/50   1687s] scene 101260 ss0: placed 3 stages [250, 579, 1021] index 12/18 agent 580.5s
+[18/50   1770s] scene 101310 ss0: placed 0 stages [] index 0/18 agent 540.2s
+[19/50   1778s] scene 101275 ss0: placed 1 stages [780] index 7/18 agent 564.6s
+[20/50   1792s] scene 101299 ss0: placed 3 stages [323, 653, 1511] index 10/18 agent 558.9s
+[21/50   1801s] scene 101282 ss0: placed 3 stages [298, 622, 952] index 13/17 agent 574.6s
+[22/50   1811s] scene 101316 ss0: placed 1 stages [812] index 3/18 agent 564.9s
+[23/50   1827s] scene 101361 ss0: placed 3 stages [314, 654, 1118] index 13/18 agent 578.6s
+[24/50   1831s] scene 101362 ss0: placed 3 stages [299, 771, 1536] index 16/18 agent 578.5s
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

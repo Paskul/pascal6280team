@@ -1,0 +1,279 @@
+[2026-11-23 18:40:42.334 Other 45333] Startup
+[2026-11-23 18:40:42.334 Other 45333] Connecting to control daemon on socket: /home/mrsl/Desktop/Pascal/code/pascalteam-cis6280-final-project/runs/dev/mps/pipe/control
+[2026-11-23 18:40:42.334 Other 45333] Initializing server process
+[2026-11-23 18:40:42.360 Server 45333] Creating server context on device 0 (NVIDIA RTX A5000)
+[2026-11-23 18:40:42.416 Server 45333] Created anonymous shared memory region mps.shm.1000.45333
+[2026-11-23 18:40:42.416 Server 45333] CUDA MPS Server for Linux/Unix. Binary version: 13000
+[2026-11-23 18:40:42.416 Server 45333] Display Driver version: 580
+[2026-11-23 18:40:42.416 Server 45333] Active Threads Percentage set to 100.0
+[2026-11-23 18:40:42.416 Server 45333] Server Priority set to 0
+[2026-11-23 18:40:42.416 Server 45333] Server has started
+[2026-11-23 18:40:42.416 Server 45333] Received new client request for {PID: -1333654781, Context ID: 0}
+[2026-11-23 18:40:42.416 Server 45333] Client {PID: 45060, Context ID: 0} connected
+[2026-11-23 18:40:42.416 Server 45333] Creating worker thread for client {PID: 45060, Context ID: 0}
+[2026-11-23 18:40:42.416 Server 45333] Received new client request for {PID: 45060, Context ID: 0}
+[2026-11-23 18:40:42.416 Server 45333] Client {PID: 45061, Context ID: 0} connected
+[2026-11-23 18:40:42.417 Server 45333] Creating worker thread for client {PID: 45061, Context ID: 0}
+[2026-11-23 18:40:42.417 Server 45333] Received new client request for {PID: 45061, Context ID: 0}
+[2026-11-23 18:40:42.417 Server 45333] Client {PID: 45059, Context ID: 0} connected
+[2026-11-23 18:40:42.417 Server 45333] Creating worker thread for client {PID: 45059, Context ID: 0}
+[2026-11-23 18:40:42.417 Server 45333] Received new client request for {PID: 45059, Context ID: 0}
+[2026-11-23 18:40:42.425 Server 45333] Client {PID: 45058, Context ID: 0} connected
+[2026-11-23 18:40:42.425 Server 45333] Creating worker thread for client {PID: 45058, Context ID: 0}
+[2026-11-23 18:40:42.473 Client 45060] Invalid CUDA_VISIBLE_DEVICES.
+[2026-11-23 18:40:42.473 Client 45060] Client requested 1 which is not a valid GPU ID in the MPS visible set of devices
+[2026-11-23 18:40:42.473 Client 45060] Please set CUDA_VISIBLE_DEVICES with a GPU ID less than 1 or consider using UUIDs.
+[2026-11-23 18:40:42.484 Client 45061] Invalid CUDA_VISIBLE_DEVICES.
+[2026-11-23 18:40:42.484 Client 45061] Client requested 1 which is not a valid GPU ID in the MPS visible set of devices
+[2026-11-23 18:40:42.484 Client 45061] Please set CUDA_VISIBLE_DEVICES with a GPU ID less than 1 or consider using UUIDs.
+[2026-11-23 18:40:42.485 Client 45059] Invalid CUDA_VISIBLE_DEVICES.
+[2026-11-23 18:40:42.485 Client 45059] Client requested 1 which is not a valid GPU ID in the MPS visible set of devices
+[2026-11-23 18:40:42.485 Client 45059] Please set CUDA_VISIBLE_DEVICES with a GPU ID less than 1 or consider using UUIDs.
+[2026-11-23 18:40:42.496 Client 45058] Invalid CUDA_VISIBLE_DEVICES.
+[2026-11-23 18:40:42.496 Client 45058] Client requested 1 which is not a valid GPU ID in the MPS visible set of devices
+[2026-11-23 18:40:42.496 Client 45058] Please set CUDA_VISIBLE_DEVICES with a GPU ID less than 1 or consider using UUIDs.
+[2026-11-23 18:40:42.877 Server 45333] Server failed to recevie command with status 806, assuming client {PID: 45060, Context ID: 0} exit
+[2026-11-23 18:40:42.877 Server 45333] Client process 45060 disconnected
+[2026-11-23 18:40:42.878 Server 45333] Server failed to recevie command with status 806, assuming client {PID: 45058, Context ID: 0} exit
+[2026-11-23 18:40:42.878 Server 45333] Client process 45058 disconnected
+[2026-11-23 18:40:42.890 Server 45333] Server failed to recevie command with status 806, assuming client {PID: 45059, Context ID: 0} exit
+[2026-11-23 18:40:42.890 Server 45333] Client process 45059 disconnected
+[2026-11-23 18:40:42.894 Server 45333] Server failed to recevie command with status 806, assuming client {PID: 45061, Context ID: 0} exit
+[2026-11-23 18:40:42.894 Server 45333] Client process 45061 disconnected
+[2026-11-23 18:40:44.060 Server 45333] Received new client request for {PID: 45058, Context ID: 0}
+[2026-11-23 18:40:44.061 Server 45333] Client {PID: 45346, Context ID: 0} connected
+[2026-11-23 18:40:44.061 Server 45333] Creating worker thread for client {PID: 45346, Context ID: 0}
+[2026-11-23 18:40:44.069 Server 45333] Received new client request for {PID: 45346, Context ID: 0}
+[2026-11-23 18:40:44.070 Server 45333] Client {PID: 45350, Context ID: 0} connected
+[2026-11-23 18:40:44.070 Server 45333] Creating worker thread for client {PID: 45350, Context ID: 0}
+[2026-11-23 18:40:44.075 Server 45333] Received new client request for {PID: 45350, Context ID: 0}
+[2026-11-23 18:40:44.075 Server 45333] Client {PID: 45344, Context ID: 0} connected
+[2026-11-23 18:40:44.075 Server 45333] Creating worker thread for client {PID: 45344, Context ID: 0}
+[2026-11-23 18:40:44.083 Server 45333] Received new client request for {PID: 45344, Context ID: 0}
+[2026-11-23 18:40:44.083 Server 45333] Client {PID: 45345, Context ID: 0} connected
+[2026-11-23 18:40:44.083 Server 45333] Creating worker thread for client {PID: 45345, Context ID: 0}
+[2026-11-23 18:40:44.087 Client 45346] Invalid CUDA_VISIBLE_DEVICES.
+[2026-11-23 18:40:44.087 Client 45346] Client requested 1 which is not a valid GPU ID in the MPS visible set of devices
+[2026-11-23 18:40:44.087 Client 45346] Please set CUDA_VISIBLE_DEVICES with a GPU ID less than 1 or consider using UUIDs.
+[2026-11-23 18:40:44.093 Server 45333] Received new client request for {PID: 45345, Context ID: 0}
+[2026-11-23 18:40:44.093 Server 45333] Client {PID: 45349, Context ID: 0} connected
+[2026-11-23 18:40:44.093 Server 45333] Creating worker thread for client {PID: 45349, Context ID: 0}
+[2026-11-23 18:40:44.102 Server 45333] Received new client request for {PID: 45349, Context ID: 0}
+[2026-11-23 18:40:44.102 Server 45333] Client {PID: 45343, Context ID: 0} connected
+[2026-11-23 18:40:44.102 Server 45333] Creating worker thread for client {PID: 45343, Context ID: 0}
+[2026-11-23 18:40:44.116 Server 45333] Received new client request for {PID: 45343, Context ID: 0}
+[2026-11-23 18:40:44.117 Server 45333] Client {PID: 45347, Context ID: 0} connected
+[2026-11-23 18:40:44.117 Server 45333] Creating worker thread for client {PID: 45347, Context ID: 0}
+[2026-11-23 18:40:44.128 Client 45350] Invalid CUDA_VISIBLE_DEVICES.
+[2026-11-23 18:40:44.128 Client 45350] Client requested 1 which is not a valid GPU ID in the MPS visible set of devices
+[2026-11-23 18:40:44.128 Client 45350] Please set CUDA_VISIBLE_DEVICES with a GPU ID less than 1 or consider using UUIDs.
+[2026-11-23 18:40:44.129 Server 45333] Received new client request for {PID: 45347, Context ID: 0}
+[2026-11-23 18:40:44.129 Server 45333] Client {PID: 45348, Context ID: 0} connected
+[2026-11-23 18:40:44.129 Server 45333] Creating worker thread for client {PID: 45348, Context ID: 0}
+[2026-11-23 18:40:44.161 Client 45344] Invalid CUDA_VISIBLE_DEVICES.
+[2026-11-23 18:40:44.161 Client 45344] Client requested 1 which is not a valid GPU ID in the MPS visible set of devices
+[2026-11-23 18:40:44.161 Client 45344] Please set CUDA_VISIBLE_DEVICES with a GPU ID less than 1 or consider using UUIDs.
+[2026-11-23 18:40:44.175 Client 45345] Invalid CUDA_VISIBLE_DEVICES.
+[2026-11-23 18:40:44.175 Client 45345] Client requested 1 which is not a valid GPU ID in the MPS visible set of devices
+[2026-11-23 18:40:44.175 Client 45345] Please set CUDA_VISIBLE_DEVICES with a GPU ID less than 1 or consider using UUIDs.
+[2026-11-23 18:40:44.197 Client 45349] Invalid CUDA_VISIBLE_DEVICES.
+[2026-11-23 18:40:44.197 Client 45349] Client requested 1 which is not a valid GPU ID in the MPS visible set of devices
+[2026-11-23 18:40:44.197 Client 45349] Please set CUDA_VISIBLE_DEVICES with a GPU ID less than 1 or consider using UUIDs.
+[2026-11-23 18:40:44.210 Client 45343] Invalid CUDA_VISIBLE_DEVICES.
+[2026-11-23 18:40:44.210 Client 45343] Client requested 1 which is not a valid GPU ID in the MPS visible set of devices
+[2026-11-23 18:40:44.210 Client 45343] Please set CUDA_VISIBLE_DEVICES with a GPU ID less than 1 or consider using UUIDs.
+[2026-11-23 18:40:44.215 Client 45347] Invalid CUDA_VISIBLE_DEVICES.
+[2026-11-23 18:40:44.215 Client 45347] Client requested 1 which is not a valid GPU ID in the MPS visible set of devices
+[2026-11-23 18:40:44.215 Client 45347] Please set CUDA_VISIBLE_DEVICES with a GPU ID less than 1 or consider using UUIDs.
+[2026-11-23 18:40:44.225 Client 45348] Invalid CUDA_VISIBLE_DEVICES.
+[2026-11-23 18:40:44.225 Client 45348] Client requested 1 which is not a valid GPU ID in the MPS visible set of devices
+[2026-11-23 18:40:44.225 Client 45348] Please set CUDA_VISIBLE_DEVICES with a GPU ID less than 1 or consider using UUIDs.
+[2026-11-23 18:40:44.523 Server 45333] Server failed to recevie command with status 806, assuming client {PID: 45346, Context ID: 0} exit
+[2026-11-23 18:40:44.523 Server 45333] Client process 45346 disconnected
+[2026-11-23 18:40:44.563 Server 45333] Server failed to recevie command with status 806, assuming client {PID: 45350, Context ID: 0} exit
+[2026-11-23 18:40:44.563 Server 45333] Client process 45350 disconnected
+[2026-11-23 18:40:44.593 Server 45333] Server failed to recevie command with status 806, assuming client {PID: 45344, Context ID: 0} exit
+[2026-11-23 18:40:44.593 Server 45333] Client process 45344 disconnected
+[2026-11-23 18:40:44.605 Server 45333] Server failed to recevie command with status 806, assuming client {PID: 45345, Context ID: 0} exit
+[2026-11-23 18:40:44.605 Server 45333] Client process 45345 disconnected
+[2026-11-23 18:40:44.630 Server 45333] Server failed to recevie command with status 806, assuming client {PID: 45343, Context ID: 0} exit
+[2026-11-23 18:40:44.630 Server 45333] Client process 45343 disconnected
+[2026-11-23 18:40:44.637 Server 45333] Server failed to recevie command with status 806, assuming client {PID: 45349, Context ID: 0} exit
+[2026-11-23 18:40:44.637 Server 45333] Client process 45349 disconnected
+[2026-11-23 18:40:44.644 Server 45333] Server failed to recevie command with status 806, assuming client {PID: 45348, Context ID: 0} exit
+[2026-11-23 18:40:44.644 Server 45333] Client process 45348 disconnected
+[2026-11-23 18:40:44.648 Server 45333] Server failed to recevie command with status 806, assuming client {PID: 45347, Context ID: 0} exit
+[2026-11-23 18:40:44.648 Server 45333] Client process 45347 disconnected
+[2026-11-23 18:40:44.650 Server 45333] Server has been notified to shutdown
+[2026-11-23 18:40:44.650 Server 45333] Waiting for current clients to finish
+[2026-11-23 18:40:44.650 Server 45333] Exiting
+[2026-11-23 18:41:08.754 Other 46086] Startup
+[2026-11-23 18:41:08.754 Other 46086] Connecting to control daemon on socket: /home/mrsl/Desktop/Pascal/code/pascalteam-cis6280-final-project/runs/dev/mps/pipe/control
+[2026-11-23 18:41:08.754 Other 46086] Initializing server process
+[2026-11-23 18:41:08.782 Server 46086] Creating server context on device 0 (NVIDIA RTX A5000)
+[2026-11-23 18:41:08.842 Server 46086] Creating server context on device 1 (NVIDIA RTX A5000)
+[2026-11-23 18:41:08.901 Server 46086] Created anonymous shared memory region mps.shm.1000.46086
+[2026-11-23 18:41:08.901 Server 46086] CUDA MPS Server for Linux/Unix. Binary version: 13000
+[2026-11-23 18:41:08.901 Server 46086] Display Driver version: 580
+[2026-11-23 18:41:08.901 Server 46086] Active Threads Percentage set to 100.0
+[2026-11-23 18:41:08.901 Server 46086] Server Priority set to 0
+[2026-11-23 18:41:08.901 Server 46086] Server has started
+[2026-11-23 18:41:08.901 Server 46086] Received new client request for {PID: -1333654781, Context ID: 0}
+[2026-11-23 18:41:08.906 Server 46086] Client {PID: 46013, Context ID: 0} connected
+[2026-11-23 18:41:08.906 Server 46086] Creating worker thread for client {PID: 46013, Context ID: 0}
+[2026-11-23 18:41:08.935 Server 46086] Received new client request for {PID: 46013, Context ID: 0}
+[2026-11-23 18:41:08.935 Server 46086] Client {PID: 46013, Context ID: 1} connected
+[2026-11-23 18:41:08.935 Server 46086] Creating worker thread for client {PID: 46013, Context ID: 1}
+[2026-11-23 18:41:08.935 Server 46086] Device NVIDIA RTX A5000 (uuid GPU-77c059ed-21bd-b6b3-907f-fccb3b4ee0a6) is associated
+[2026-11-23 18:41:08.935 Server 46086] Status of client {PID: 46013, Context ID: 1} is ACTIVE
+[2026-11-23 18:41:35.781 Server 46086] Server failed to recevie command with status 806, assuming client {PID: 46013, Context ID: 1} exit
+[2026-11-23 18:41:35.781 Server 46086] Client {PID: 46013, Context ID: 1} exiting. Number of active client contexts is 0.
+[2026-11-23 18:41:35.894 Server 46086] Server failed to recevie command with status 806, assuming client {PID: 46013, Context ID: 0} exit
+[2026-11-23 18:41:35.894 Server 46086] Client process 46013 disconnected
+[2026-11-23 18:41:37.090 Server 46086] Received new client request for {PID: 46013, Context ID: 1}
+[2026-11-23 18:41:37.090 Server 46086] Client {PID: 46305, Context ID: 0} connected
+[2026-11-23 18:41:37.090 Server 46086] Creating worker thread for client {PID: 46305, Context ID: 0}
+[2026-11-23 18:41:37.092 Server 46086] Received new client request for {PID: 46305, Context ID: 0}
+[2026-11-23 18:41:37.092 Server 46086] Client {PID: 46309, Context ID: 0} connected
+[2026-11-23 18:41:37.092 Server 46086] Creating worker thread for client {PID: 46309, Context ID: 0}
+[2026-11-23 18:41:37.095 Server 46086] Received new client request for {PID: 46309, Context ID: 0}
+[2026-11-23 18:41:37.095 Server 46086] Client {PID: 46303, Context ID: 0} connected
+[2026-11-23 18:41:37.095 Server 46086] Creating worker thread for client {PID: 46303, Context ID: 0}
+[2026-11-23 18:41:37.119 Server 46086] Received new client request for {PID: 46303, Context ID: 0}
+[2026-11-23 18:41:37.120 Server 46086] Client {PID: 46307, Context ID: 0} connected
+[2026-11-23 18:41:37.120 Server 46086] Creating worker thread for client {PID: 46307, Context ID: 0}
+[2026-11-23 18:41:37.163 Server 46086] Received new client request for {PID: 46307, Context ID: 0}
+[2026-11-23 18:41:37.164 Server 46086] Client {PID: 46305, Context ID: 1} connected
+[2026-11-23 18:41:37.164 Server 46086] Creating worker thread for client {PID: 46305, Context ID: 1}
+[2026-11-23 18:41:37.164 Server 46086] Device NVIDIA RTX A5000 (uuid GPU-77c059ed-21bd-b6b3-907f-fccb3b4ee0a6) is associated
+[2026-11-23 18:41:37.164 Server 46086] Status of client {PID: 46305, Context ID: 1} is ACTIVE
+[2026-11-23 18:41:37.174 Server 46086] Received new client request for {PID: 46305, Context ID: 1}
+[2026-11-23 18:41:37.174 Server 46086] Client {PID: 46309, Context ID: 1} connected
+[2026-11-23 18:41:37.174 Server 46086] Creating worker thread for client {PID: 46309, Context ID: 1}
+[2026-11-23 18:41:37.174 Server 46086] Device NVIDIA RTX A5000 (uuid GPU-77c059ed-21bd-b6b3-907f-fccb3b4ee0a6) is associated
+[2026-11-23 18:41:37.174 Server 46086] Status of client {PID: 46309, Context ID: 1} is ACTIVE
+[2026-11-23 18:41:37.183 Server 46086] Received new client request for {PID: 46309, Context ID: 1}
+[2026-11-23 18:41:37.183 Server 46086] Client {PID: 46303, Context ID: 1} connected
+[2026-11-23 18:41:37.183 Server 46086] Creating worker thread for client {PID: 46303, Context ID: 1}
+[2026-11-23 18:41:37.183 Server 46086] Device NVIDIA RTX A5000 (uuid GPU-77c059ed-21bd-b6b3-907f-fccb3b4ee0a6) is associated
+[2026-11-23 18:41:37.183 Server 46086] Status of client {PID: 46303, Context ID: 1} is ACTIVE
+[2026-11-23 18:41:37.211 Server 46086] Received new client request for {PID: 46303, Context ID: 1}
+[2026-11-23 18:41:37.211 Server 46086] Client {PID: 46307, Context ID: 1} connected
+[2026-11-23 18:41:37.211 Server 46086] Creating worker thread for client {PID: 46307, Context ID: 1}
+[2026-11-23 18:41:37.211 Server 46086] Device NVIDIA RTX A5000 (uuid GPU-77c059ed-21bd-b6b3-907f-fccb3b4ee0a6) is associated
+[2026-11-23 18:41:37.211 Server 46086] Status of client {PID: 46307, Context ID: 1} is ACTIVE
+[2026-11-23 18:42:07.145 Server 46086] Server failed to recevie command with status 806, assuming client {PID: 46309, Context ID: 1} exit
+[2026-11-23 18:42:07.145 Server 46086] Client {PID: 46309, Context ID: 1} exiting. Number of active client contexts is 3.
+[2026-11-23 18:42:07.264 Server 46086] Server failed to recevie command with status 806, assuming client {PID: 46309, Context ID: 0} exit
+[2026-11-23 18:42:07.264 Server 46086] Client process 46309 disconnected
+[2026-11-23 18:42:09.760 Server 46086] Server failed to recevie command with status 806, assuming client {PID: 46305, Context ID: 1} exit
+[2026-11-23 18:42:09.760 Server 46086] Client {PID: 46305, Context ID: 1} exiting. Number of active client contexts is 2.
+[2026-11-23 18:42:09.879 Server 46086] Server failed to recevie command with status 806, assuming client {PID: 46305, Context ID: 0} exit
+[2026-11-23 18:42:09.879 Server 46086] Client process 46305 disconnected
+[2026-11-23 18:42:10.007 Server 46086] Server failed to recevie command with status 806, assuming client {PID: 46303, Context ID: 1} exit
+[2026-11-23 18:42:10.007 Server 46086] Client {PID: 46303, Context ID: 1} exiting. Number of active client contexts is 1.
+[2026-11-23 18:42:10.123 Server 46086] Server failed to recevie command with status 806, assuming client {PID: 46303, Context ID: 0} exit
+[2026-11-23 18:42:10.123 Server 46086] Client process 46303 disconnected
+[2026-11-23 18:42:10.163 Server 46086] Server failed to recevie command with status 806, assuming client {PID: 46307, Context ID: 1} exit
+[2026-11-23 18:42:10.163 Server 46086] Client {PID: 46307, Context ID: 1} exiting. Number of active client contexts is 0.
+[2026-11-23 18:42:10.280 Server 46086] Server failed to recevie command with status 806, assuming client {PID: 46307, Context ID: 0} exit
+[2026-11-23 18:42:10.280 Server 46086] Client process 46307 disconnected
+[2026-11-23 18:42:11.537 Server 46086] Received new client request for {PID: 46307, Context ID: 1}
+[2026-11-23 18:42:11.537 Server 46086] Client {PID: 47052, Context ID: 0} connected
+[2026-11-23 18:42:11.537 Server 46086] Creating worker thread for client {PID: 47052, Context ID: 0}
+[2026-11-23 18:42:11.556 Server 46086] Received new client request for {PID: 47052, Context ID: 0}
+[2026-11-23 18:42:11.557 Server 46086] Client {PID: 47046, Context ID: 0} connected
+[2026-11-23 18:42:11.557 Server 46086] Creating worker thread for client {PID: 47046, Context ID: 0}
+[2026-11-23 18:42:11.562 Server 46086] Received new client request for {PID: 47046, Context ID: 0}
+[2026-11-23 18:42:11.562 Server 46086] Client {PID: 47050, Context ID: 0} connected
+[2026-11-23 18:42:11.562 Server 46086] Creating worker thread for client {PID: 47050, Context ID: 0}
+[2026-11-23 18:42:11.566 Server 46086] Received new client request for {PID: 47050, Context ID: 0}
+[2026-11-23 18:42:11.566 Server 46086] Client {PID: 47052, Context ID: 1} connected
+[2026-11-23 18:42:11.566 Server 46086] Creating worker thread for client {PID: 47052, Context ID: 1}
+[2026-11-23 18:42:11.566 Server 46086] Device NVIDIA RTX A5000 (uuid GPU-77c059ed-21bd-b6b3-907f-fccb3b4ee0a6) is associated
+[2026-11-23 18:42:11.566 Server 46086] Status of client {PID: 47052, Context ID: 1} is ACTIVE
+[2026-11-23 18:42:11.577 Server 46086] Received new client request for {PID: 47052, Context ID: 1}
+[2026-11-23 18:42:11.577 Server 46086] Client {PID: 47048, Context ID: 0} connected
+[2026-11-23 18:42:11.577 Server 46086] Creating worker thread for client {PID: 47048, Context ID: 0}
+[2026-11-23 18:42:11.579 Server 46086] Received new client request for {PID: 47048, Context ID: 0}
+[2026-11-23 18:42:11.579 Server 46086] Client {PID: 47040, Context ID: 0} connected
+[2026-11-23 18:42:11.579 Server 46086] Creating worker thread for client {PID: 47040, Context ID: 0}
+[2026-11-23 18:42:11.579 Server 46086] Received new client request for {PID: 47040, Context ID: 0}
+[2026-11-23 18:42:11.579 Server 46086] Client {PID: 47038, Context ID: 0} connected
+[2026-11-23 18:42:11.579 Server 46086] Creating worker thread for client {PID: 47038, Context ID: 0}
+[2026-11-23 18:42:11.583 Server 46086] Received new client request for {PID: 47038, Context ID: 0}
+[2026-11-23 18:42:11.583 Server 46086] Client {PID: 47044, Context ID: 0} connected
+[2026-11-23 18:42:11.583 Server 46086] Creating worker thread for client {PID: 47044, Context ID: 0}
+[2026-11-23 18:42:11.584 Server 46086] Received new client request for {PID: 47044, Context ID: 0}
+[2026-11-23 18:42:11.584 Server 46086] Client {PID: 47042, Context ID: 0} connected
+[2026-11-23 18:42:11.584 Server 46086] Creating worker thread for client {PID: 47042, Context ID: 0}
+[2026-11-23 18:42:11.668 Server 46086] Received new client request for {PID: 47042, Context ID: 0}
+[2026-11-23 18:42:11.668 Server 46086] Client {PID: 47046, Context ID: 1} connected
+[2026-11-23 18:42:11.668 Server 46086] Creating worker thread for client {PID: 47046, Context ID: 1}
+[2026-11-23 18:42:11.668 Server 46086] Device NVIDIA RTX A5000 (uuid GPU-77c059ed-21bd-b6b3-907f-fccb3b4ee0a6) is associated
+[2026-11-23 18:42:11.668 Server 46086] Status of client {PID: 47046, Context ID: 1} is ACTIVE
+[2026-11-23 18:42:11.739 Server 46086] Received new client request for {PID: 47046, Context ID: 1}
+[2026-11-23 18:42:11.739 Server 46086] Client {PID: 47050, Context ID: 1} connected
+[2026-11-23 18:42:11.739 Server 46086] Creating worker thread for client {PID: 47050, Context ID: 1}
+[2026-11-23 18:42:11.739 Server 46086] Device NVIDIA RTX A5000 (uuid GPU-77c059ed-21bd-b6b3-907f-fccb3b4ee0a6) is associated
+[2026-11-23 18:42:11.740 Server 46086] Status of client {PID: 47050, Context ID: 1} is ACTIVE
+[2026-11-23 18:42:11.797 Server 46086] Received new client request for {PID: 47050, Context ID: 1}
+[2026-11-23 18:42:11.797 Server 46086] Client {PID: 47048, Context ID: 1} connected
+[2026-11-23 18:42:11.797 Server 46086] Creating worker thread for client {PID: 47048, Context ID: 1}
+[2026-11-23 18:42:11.798 Server 46086] Device NVIDIA RTX A5000 (uuid GPU-77c059ed-21bd-b6b3-907f-fccb3b4ee0a6) is associated
+[2026-11-23 18:42:11.798 Server 46086] Status of client {PID: 47048, Context ID: 1} is ACTIVE
+[2026-11-23 18:42:11.824 Server 46086] Received new client request for {PID: 47048, Context ID: 1}
+[2026-11-23 18:42:11.835 Server 46086] Client {PID: 47044, Context ID: 1} connected
+[2026-11-23 18:42:11.835 Server 46086] Creating worker thread for client {PID: 47044, Context ID: 1}
+[2026-11-23 18:42:11.835 Server 46086] Device NVIDIA RTX A5000 (uuid GPU-77c059ed-21bd-b6b3-907f-fccb3b4ee0a6) is associated
+[2026-11-23 18:42:11.835 Server 46086] Received new client request for {PID: 47044, Context ID: 1}
+[2026-11-23 18:42:11.835 Server 46086] Client {PID: 47040, Context ID: 1} connected
+[2026-11-23 18:42:11.835 Server 46086] Status of client {PID: 47044, Context ID: 1} is ACTIVE
+[2026-11-23 18:42:11.836 Server 46086] Creating worker thread for client {PID: 47040, Context ID: 1}
+[2026-11-23 18:42:11.836 Server 46086] Device NVIDIA RTX A5000 (uuid GPU-77c059ed-21bd-b6b3-907f-fccb3b4ee0a6) is associated
+[2026-11-23 18:42:11.836 Server 46086] Received new client request for {PID: 47040, Context ID: 1}
+[2026-11-23 18:42:11.836 Server 46086] Client {PID: 47042, Context ID: 1} connected
+[2026-11-23 18:42:11.836 Server 46086] Status of client {PID: 47040, Context ID: 1} is ACTIVE
+[2026-11-23 18:42:11.836 Server 46086] Creating worker thread for client {PID: 47042, Context ID: 1}
+[2026-11-23 18:42:11.836 Server 46086] Device NVIDIA RTX A5000 (uuid GPU-77c059ed-21bd-b6b3-907f-fccb3b4ee0a6) is associated
+[2026-11-23 18:42:11.836 Server 46086] Status of client {PID: 47042, Context ID: 1} is ACTIVE
+[2026-11-23 18:42:11.866 Server 46086] Received new client request for {PID: 47042, Context ID: 1}
+[2026-11-23 18:42:11.866 Server 46086] Client {PID: 47038, Context ID: 1} connected
+[2026-11-23 18:42:11.866 Server 46086] Creating worker thread for client {PID: 47038, Context ID: 1}
+[2026-11-23 18:42:11.866 Server 46086] Device NVIDIA RTX A5000 (uuid GPU-77c059ed-21bd-b6b3-907f-fccb3b4ee0a6) is associated
+[2026-11-23 18:42:11.866 Server 46086] Status of client {PID: 47038, Context ID: 1} is ACTIVE
+[2026-11-23 18:42:46.216 Server 46086] Server failed to recevie command with status 806, assuming client {PID: 47052, Context ID: 1} exit
+[2026-11-23 18:42:46.216 Server 46086] Client {PID: 47052, Context ID: 1} exiting. Number of active client contexts is 7.
+[2026-11-23 18:42:46.339 Server 46086] Server failed to recevie command with status 806, assuming client {PID: 47052, Context ID: 0} exit
+[2026-11-23 18:42:46.339 Server 46086] Client process 47052 disconnected
+[2026-11-23 18:42:53.909 Server 46086] Server failed to recevie command with status 806, assuming client {PID: 47044, Context ID: 1} exit
+[2026-11-23 18:42:53.909 Server 46086] Client {PID: 47044, Context ID: 1} exiting. Number of active client contexts is 6.
+[2026-11-23 18:42:53.932 Server 46086] Server failed to recevie command with status 806, assuming client {PID: 47050, Context ID: 1} exit
+[2026-11-23 18:42:53.932 Server 46086] Client {PID: 47050, Context ID: 1} exiting. Number of active client contexts is 5.
+[2026-11-23 18:42:53.968 Server 46086] Server failed to recevie command with status 806, assuming client {PID: 47042, Context ID: 1} exit
+[2026-11-23 18:42:53.968 Server 46086] Client {PID: 47042, Context ID: 1} exiting. Number of active client contexts is 4.
+[2026-11-23 18:42:53.978 Server 46086] Server failed to recevie command with status 806, assuming client {PID: 47048, Context ID: 1} exit
+[2026-11-23 18:42:53.978 Server 46086] Client {PID: 47048, Context ID: 1} exiting. Number of active client contexts is 3.
+[2026-11-23 18:42:54.022 Server 46086] Server failed to recevie command with status 806, assuming client {PID: 47046, Context ID: 1} exit
+[2026-11-23 18:42:54.022 Server 46086] Client {PID: 47046, Context ID: 1} exiting. Number of active client contexts is 2.
+[2026-11-23 18:42:54.030 Server 46086] Server failed to recevie command with status 806, assuming client {PID: 47038, Context ID: 1} exit
+[2026-11-23 18:42:54.030 Server 46086] Client {PID: 47038, Context ID: 1} exiting. Number of active client contexts is 1.
+[2026-11-23 18:42:54.036 Server 46086] Server failed to recevie command with status 806, assuming client {PID: 47040, Context ID: 1} exit
+[2026-11-23 18:42:54.036 Server 46086] Client {PID: 47040, Context ID: 1} exiting. Number of active client contexts is 0.
+[2026-11-23 18:42:54.039 Server 46086] Server failed to recevie command with status 806, assuming client {PID: 47044, Context ID: 0} exit
+[2026-11-23 18:42:54.039 Server 46086] Client process 47044 disconnected
+[2026-11-23 18:42:54.070 Server 46086] Server failed to recevie command with status 806, assuming client {PID: 47050, Context ID: 0} exit
+[2026-11-23 18:42:54.070 Server 46086] Client process 47050 disconnected
+[2026-11-23 18:42:54.135 Server 46086] Server failed to recevie command with status 806, assuming client {PID: 47042, Context ID: 0} exit
+[2026-11-23 18:42:54.135 Server 46086] Client process 47042 disconnected
+[2026-11-23 18:42:54.144 Server 46086] Server failed to recevie command with status 806, assuming client {PID: 47048, Context ID: 0} exit
+[2026-11-23 18:42:54.144 Server 46086] Client process 47048 disconnected
+[2026-11-23 18:42:54.182 Server 46086] Server failed to recevie command with status 806, assuming client {PID: 47046, Context ID: 0} exit
+[2026-11-23 18:42:54.182 Server 46086] Client process 47046 disconnected
+[2026-11-23 18:42:54.195 Server 46086] Server failed to recevie command with status 806, assuming client {PID: 47038, Context ID: 0} exit
+[2026-11-23 18:42:54.195 Server 46086] Client process 47038 disconnected
+[2026-11-23 18:42:54.204 Server 46086] Server failed to recevie command with status 806, assuming client {PID: 47040, Context ID: 0} exit
+[2026-11-23 18:42:54.204 Server 46086] Client process 47040 disconnected
+[2026-11-23 18:42:54.344 Server 46086] Server has been notified to shutdown
+[2026-11-23 18:42:54.344 Server 46086] Waiting for current clients to finish
+[2026-11-23 18:42:54.344 Server 46086] Exiting

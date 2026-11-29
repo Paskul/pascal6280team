@@ -1,0 +1,34 @@
+git-HEAD:cell7 sha=75698d837355 kind=noplan cfg={} jobs=32 (resumed 0)
+[1/32    118s] scene 100035 ss0: placed 2 stages [427, 777] index -1/17 agent 90.6s
+[2/32    124s] scene 100038 ss0: placed 3 stages [312, 593, 1133] index -1/18 agent 97.3s
+[3/32    225s] scene 100057 ss0: placed 1 stages [371] index -1/17 agent 89.5s
+[4/32    244s] scene 100060 ss0: placed 2 stages [326, 1254] index -1/18 agent 104.6s
+[5/32    311s] scene 100069 ss0: placed 0 stages [] index -1/18 agent 72.8s
+[6/32    329s] scene 100072 ss0: placed 1 stages [254] index -1/18 agent 72.4s
+[7/32    380s] scene 100078 ss0: placed 0 stages [] index -1/18 agent 57.3s
+[8/32    406s] scene 100085 ss0: placed 0 stages [] index -1/18 agent 64.2s
+[9/32    453s] scene 100087 ss0: placed 2 stages [279, 622] index -1/18 agent 56.9s
+[10/32    488s] scene 100098 ss0: placed 2 stages [707, 1134] index -1/18 agent 69.4s
+[11/32    526s] scene 100102 ss0: placed 2 stages [900, 1642] index -1/18 agent 56.9s
+[12/32    574s] scene 100137 ss0: placed 1 stages [271] index -1/17 agent 72.8s
+[13/32    600s] scene 100145 ss0: placed 1 stages [850] index -1/18 agent 57.3s
+[14/32    660s] scene 100152 ss0: placed 1 stages [331] index -1/21 agent 70.4s
+[15/32    671s] scene 100164 ss0: placed 1 stages [311] index -1/18 agent 57.6s
+[16/32    745s] scene 100166 ss0: placed 1 stages [1190] index -1/18 agent 72.7s
+[17/32    748s] scene 100169 ss0: placed 0 stages [] index -1/18 agent 58.0s
+[18/32    819s] scene 100183 ss0: placed 1 stages [325] index -1/18 agent 57.2s
+[19/32    829s] scene 100175 ss0: placed 1 stages [459] index -1/17 agent 69.9s
+[20/32    889s] scene 100186 ss0: placed 1 stages [313] index -1/18 agent 54.3s
+[21/32    897s] scene 100187 ss0: placed 2 stages [288, 624] index -1/18 agent 54.1s
+[22/32    991s] scene 100195 ss0: placed 0 stages [] index -1/18 agent 86.5s
+[23/32   1010s] scene 100219 ss0: placed 1 stages [349] index -1/18 agent 98.1s
+[24/32   1099s] scene 100221 ss0: placed 2 stages [370, 824] index -1/18 agent 89.4s
+[25/32   1116s] scene 100223 ss0: placed 0 stages [] index -1/18 agent 92.4s
+[26/32   1208s] scene 100236 ss0: placed 1 stages [355] index -1/17 agent 92.9s
+[27/32   1227s] scene 100246 ss0: placed 2 stages [256, 765] index -1/18 agent 93.4s
+[28/32   1961s] scene 100258 ss0: placed 0 stages [] index -1/18 agent 739.5s
+[29/32   1974s] scene 100279 ss0: placed 0 stages [] index -1/18 agent 733.3s
+[30/32   2056s] scene 100287 ss0: placed 0 stages [] index -1/18 agent 82.1s
+[31/32   2075s] scene 100306 ss0: placed 1 stages [454] index -1/18 agent 86.3s
+[32/32   2164s] scene 100343 ss0: placed 2 stages [538, 970] index -1/18 agent 87.5s
+{"summary": {"episodes": 32, "mean": 1.0625, "se": 0.14849717603484108, "reached": {"1": 0.71875, "2": 0.3125, "3": 0.03125, "4": 0.0}, "p2_given_1": 0.43478260869565216, "agent_s": 116.8}, "origin": "git-HEAD:cell7", "sha": "75698d837355", "cfg": {}, "wall_s": 2164}

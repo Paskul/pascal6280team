@@ -3,7 +3,11 @@ __pycache__/
 *.egg-info/
 assets/sharpa/
 outputs/
-runs/
+# runs/: keep the experiment code, logs, per-episode results and notebook runs;
+# the privileged-log dumps, latent dumps and the copied policy checkpoint stay local (too large)
+runs/dev/ckpt/
+runs/dev/results/*.priv/
+runs/dev/results/*.z/
 .DS_Store
 assets/scene.xml
 assets/pen/

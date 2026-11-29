@@ -1,0 +1,8 @@
+[NbConvertApp] Converting notebook assignment/planning/colab.ipynb to notebook
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+[NbConvertApp] Writing 1294000 bytes to runs/r6-final-F-coh10/colab.executed.ipynb
+| Selection | ≥1 | ≥2 | ≥3 | 4 | Grasp | minutes |
+|---|---|---|---|---|---|---|
+| one sample, no goal | 1 | 1 | 1 | 0 | 1 | 3.6 |
+| 16 samples, subgoals, τ = 0.25 | 1 | 0 | 0 | 0 | 1 | 8.0 |
+done

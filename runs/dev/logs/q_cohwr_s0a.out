@@ -1,0 +1,2 @@
+=== 21:52:26 start r6_F_cohwr_s0a cells/r6g_dev.py {"escape": "home", "phase_sync": true, "phase_source": "vision", "phase_mode": "behind", "trace": true, "inv_penalty": 1.0, "coherence": 1.0, "coh_dims": "wrist"} first=100 seed=0
+=== 23:33:35 done r6_F_cohwr_s0a: 100 episodes

@@ -1,0 +1,2 @@
+=== 14:45:40 start r7_F_cohrs_a cells/r7f_dev.py {"escape": "home", "phase_sync": true, "phase_source": "vision", "phase_mode": "behind", "trace": true, "inv_penalty": 1.0, "coherence": 1.0, "coh_reset_switch": true} first=100 seed=0 scenes=50
+=== 15:49:38 done r7_F_cohrs_a: 50 episodes

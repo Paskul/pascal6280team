@@ -1,0 +1,1 @@
+=== 18:29:22 start r7_F_fs_a cells/r7k_dev.py {"escape": "home", "phase_sync": true, "phase_source": "vision", "phase_mode": "behind", "trace": true, "inv_penalty": 1.0, "coherence": 1.0, "first_short": true} first=100 seed=0 scenes=50

@@ -1,0 +1,10 @@
+git-HEAD:cell7 sha=75698d837355 kind=plan cfg={} jobs=8 (resumed 0)
+[1/8    812s] scene 100038 ss2: placed 1 stages [516] index 1/18 agent 790.0s
+[2/8    813s] scene 100038 ss0: placed 1 stages [297] index 7/18 agent 790.5s
+[3/8    813s] scene 100038 ss7: placed 1 stages [1093] index 0/18 agent 790.3s
+[4/8    814s] scene 100038 ss1: placed 1 stages [551] index 2/18 agent 790.8s
+[5/8    814s] scene 100038 ss4: placed 1 stages [378] index 6/18 agent 790.6s
+[6/8    814s] scene 100038 ss3: placed 1 stages [291] index 7/18 agent 790.8s
+[7/8    815s] scene 100038 ss6: placed 1 stages [589] index 2/18 agent 789.6s
+[8/8    815s] scene 100038 ss5: placed 1 stages [1110] index 5/18 agent 786.4s
+{"summary": {"episodes": 8, "mean": 1.0, "se": 0.0, "reached": {"1": 1.0, "2": 0.0, "3": 0.0, "4": 0.0}, "p2_given_1": 0.0, "agent_s": 789.875, "index_frac": 0.20833333333333334}, "origin": "git-HEAD:cell7", "sha": "75698d837355", "cfg": {}, "wall_s": 816}

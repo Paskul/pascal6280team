@@ -1,0 +1,25 @@
+/home/mrsl/Desktop/Pascal/code/pascalteam-cis6280-final-project/runs/dev/cells/r2_dev.py sha=4429a36d9243 kind=plan cfg={'futures': 3, 'trace': True} jobs=100 (resumed 0)
+[1/100    286s] scene 101096 ss0: placed 4 stages [253, 671, 1020, 1456] index 17/17 agent 265.0s
+[2/100    329s] scene 101086 ss0: placed 0 stages [] index 7/21 agent 310.5s
+[3/100    334s] scene 101123 ss0: placed 3 stages [327, 1069, 1539] index 16/18 agent 311.7s
+[4/100    346s] scene 101109 ss0: placed 2 stages [251, 851] index 16/18 agent 322.2s
+[5/100    630s] scene 101128 ss0: placed 0 stages [] index 2/17 agent 330.6s
+[6/100    655s] scene 101136 ss0: placed 1 stages [351] index 12/18 agent 311.3s
+[7/100    664s] scene 101137 ss0: placed 4 stages [327, 699, 1286, 1695] index 18/18 agent 310.9s
+[8/100    684s] scene 101156 ss0: placed 2 stages [342, 1280] index 16/18 agent 322.0s
+[9/100    899s] scene 101177 ss0: placed 1 stages [294] index 10/18 agent 254.4s
+[10/100    950s] scene 101180 ss0: placed 4 stages [297, 835, 1189, 1720] index 18/18 agent 278.0s
+[11/100    951s] scene 101206 ss0: placed 1 stages [264] index 11/17 agent 251.2s
+[12/100    970s] scene 101197 ss0: placed 2 stages [316, 674] index 12/21 agent 291.9s
+[13/100   1195s] scene 101223 ss0: placed 0 stages [] index 7/18 agent 282.9s
+[14/100   1292s] scene 101241 ss0: placed 3 stages [329, 984, 1321] index 17/18 agent 323.5s
+[15/100   1314s] scene 101235 ss0: placed 0 stages [] index 2/18 agent 350.0s
+[16/100   1344s] scene 101244 ss0: placed 1 stages [250] index 5/17 agent 359.5s
+[17/100   1646s] scene 101260 ss0: placed 1 stages [256] index 7/18 agent 429.8s
+[18/100   1728s] scene 101275 ss0: placed 0 stages [] index 2/18 agent 419.1s
+[19/100   1819s] scene 101282 ss0: placed 1 stages [305] index 12/17 agent 489.5s
+[20/100   1851s] scene 101299 ss0: placed 2 stages [322, 1509] index 14/18 agent 490.0s
+[21/100   2085s] scene 101310 ss0: placed 2 stages [399, 751] index 16/18 agent 419.9s
+[22/100   2199s] scene 101316 ss0: placed 2 stages [530, 916] index 17/18 agent 450.2s
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

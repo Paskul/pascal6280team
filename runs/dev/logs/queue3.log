@@ -1,0 +1,15 @@
+=== 15:56:00 start C_home (wpg 4) {"escape": "home", "trace": true}
+=== 16:31:28 done C_home: {"summary": {"episodes": 32, "mean": 1.875, "se": 0.1402043439573686, "reached": {"1": 0.96875, "2": 0.71875, "3": 0.15625, "4": 0.03125}, "p2_given_1": 0.74193
+=== 16:31:28 start D_guard (wpg 4) {"guard_skip": 2, "trace": true}
+=== 16:59:15 done D_guard: {"summary": {"episodes": 32, "mean": 1.65625, "se": 0.1594431780169005, "reached": {"1": 0.90625, "2": 0.59375, "3": 0.125, "4": 0.03125}, "p2_given_1": 0.65517
+=== 16:59:15 start x8_exec2_n32 (wpg 8) {"n_execute": 2, "n_candidates": 32}
+=== 17:10:10 done x8_exec2_n32: {"summary": {"episodes": 32, "mean": 1.40625, "se": 0.16715946968823395, "reached": {"1": 0.84375, "2": 0.4375, "3": 0.09375, "4": 0.03125}, "p2_given_1": 0.518
+=== 17:10:10 start x15_cem (wpg 8) {"noise_iters": 2}
+=== 17:46:46 done x15_cem: {"summary": {"episodes": 32, "mean": 1.25, "se": 0.14199045856176618, "reached": {"1": 0.90625, "2": 0.25, "3": 0.0625, "4": 0.03125}, "p2_given_1": 0.275862068
+=== 17:46:46 start x21_boost (wpg 8) {"boost": 48, "trace": true}
+=== 18:09:01 done x21_boost: {"summary": {"episodes": 32, "mean": 1.65625, "se": 0.1594431780169005, "reached": {"1": 0.9375, "2": 0.53125, "3": 0.15625, "4": 0.03125}, "p2_given_1": 0.5666
+=== 18:09:01 start C_raise (wpg 8) {"escape": "raise", "trace": true}
+=== 18:25:24 done C_raise: {"summary": {"episodes": 32, "mean": 1.75, "se": 0.16189403145068332, "reached": {"1": 0.90625, "2": 0.65625, "3": 0.15625, "4": 0.03125}, "p2_given_1": 0.72413
+=== 18:25:24 start x56_hand (wpg 8) {"hand_proj": 3, "hand_alpha": 0.5}
+=== 18:41:05 done x56_hand: {"summary": {"episodes": 32, "mean": 1.5625, "se": 0.16762994478045015, "reached": {"1": 0.875, "2": 0.5, "3": 0.1875, "4": 0.0}, "p2_given_1": 0.57142857142857
+=== 18:41:05 start x35_mix (wpg 8) {"noise_scales": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]}

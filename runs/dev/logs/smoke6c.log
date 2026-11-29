@@ -1,0 +1,3 @@
+E_sq03           ok     957 ms/step  index 5  events {'sq:on': 1, 'sq:release': 1}
+E_sq06_coh       ok     957 ms/step  index 7  events {'sq:on': 2, 'sq:release': 1}
+done

@@ -1,0 +1,1 @@
+=== 19:29:19 start r7_F_wd05_a cells/r7m_dev.py {"escape": "home", "phase_sync": true, "phase_source": "vision", "phase_mode": "behind", "trace": true, "inv_penalty": 1.0, "coherence": 1.0, "wm_dis": 0.5} first=100 seed=0 scenes=50

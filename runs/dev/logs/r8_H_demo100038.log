@@ -1,0 +1,10 @@
+/home/mrsl/Desktop/Pascal/code/pascalteam-cis6280-final-project/runs/dev/cells/final_H.py sha=5b736f9e4ad4 kind=plan cfg={} jobs=8 (resumed 0)
+[1/8    316s] scene 100038 ss4: placed 4 stages [293, 632, 1007, 1325] index 18/18 agent 280.2s
+[2/8    316s] scene 100038 ss3: placed 4 stages [271, 616, 981, 1314] index 18/18 agent 280.5s
+[3/8    327s] scene 100038 ss5: placed 4 stages [305, 640, 1015, 1351] index 18/18 agent 291.7s
+[4/8    416s] scene 100038 ss2: placed 2 stages [300, 669] index 6/18 agent 378.8s
+[5/8    418s] scene 100038 ss6: placed 3 stages [282, 637, 1659] index 11/18 agent 380.4s
+[6/8    419s] scene 100038 ss7: placed 2 stages [302, 659] index 4/18 agent 380.6s
+[7/8    429s] scene 100038 ss1: placed 3 stages [308, 635, 999] index 4/18 agent 390.0s
+[8/8    433s] scene 100038 ss0: placed 3 stages [296, 640, 1009] index 9/18 agent 392.5s
+{"summary": {"episodes": 8, "mean": 3.125, "se": 0.29504842217604116, "reached": {"1": 1.0, "2": 1.0, "3": 0.75, "4": 0.375}, "p2_given_1": 1.0, "agent_s": 346.8375, "index_frac": 0.611111111111111}, "origin": "/home/mrsl/Desktop/Pascal/code/pascalteam-cis6280-final-project/runs/dev/cells/final_H.py", "sha": "5b736f9e4ad4", "cfg": {}, "wall_s": 434}

@@ -1,0 +1,44 @@
+/home/mrsl/Desktop/Pascal/code/pascalteam-cis6280-final-project/runs/dev/cells/r7g_dev.py sha=441c3ca4dd83 kind=plan cfg={'escape': 'home', 'phase_sync': True, 'phase_source': 'vision', 'phase_mode': 'behind', 'trace': True, 'inv_penalty': 1.0, 'coherence': 1.0, 'grip_xy': 0.0} jobs=50 (resumed 0)
+[1/50    598s] scene 101109 ss0: placed 3 stages [247, 571, 991] index 3/18 agent 548.3s
+[2/50    602s] scene 101136 ss0: placed 1 stages [328] index 7/18 agent 556.7s
+[3/50    612s] scene 101086 ss0: placed 2 stages [285, 651] index 8/21 agent 564.9s
+[4/50    617s] scene 101128 ss0: placed 4 stages [301, 689, 1294, 1738] index 17/17 agent 566.9s
+[5/50    618s] scene 101123 ss0: placed 2 stages [269, 846] index 11/18 agent 572.5s
+[6/50    618s] scene 101137 ss0: placed 3 stages [309, 796, 1560] index 13/18 agent 569.5s
+[7/50    622s] scene 101096 ss0: placed 3 stages [760, 1102, 1472] index 14/17 agent 576.6s
+[8/50    630s] scene 101156 ss0: placed 4 stages [332, 755, 1281, 1630] index 18/18 agent 581.3s
+[9/50   1196s] scene 101177 ss0: placed 2 stages [311, 1287] index 7/18 agent 570.4s
+[10/50   1212s] scene 101180 ss0: placed 2 stages [275, 636] index 11/18 agent 580.8s
+[11/50   1222s] scene 101206 ss0: placed 2 stages [246, 636] index 8/17 agent 576.7s
+[12/50   1223s] scene 101197 ss0: placed 1 stages [473] index 6/21 agent 583.3s
+[13/50   1227s] scene 101223 ss0: placed 2 stages [321, 834] index 12/18 agent 579.4s
+[14/50   1233s] scene 101235 ss0: placed 2 stages [318, 689] index 10/18 agent 586.0s
+[15/50   1234s] scene 101241 ss0: placed 2 stages [322, 914] index 13/18 agent 581.7s
+[16/50   1234s] scene 101244 ss0: placed 2 stages [255, 694] index 9/17 agent 576.1s
+[17/50   1811s] scene 101260 ss0: placed 2 stages [252, 627] index 8/18 agent 586.9s
+[18/50   1812s] scene 101275 ss0: placed 2 stages [260, 618] index 3/18 agent 571.1s
+[19/50   1815s] scene 101361 ss0: placed 0 stages [] index 0/18 agent 554.6s
+[20/50   1823s] scene 101310 ss0: placed 2 stages [331, 642] index 8/18 agent 565.9s
+[21/50   1824s] scene 101282 ss0: placed 1 stages [319] index 6/17 agent 572.3s
+[22/50   1835s] scene 101299 ss0: placed 3 stages [380, 706, 1159] index 13/18 agent 582.9s
+[23/50   1843s] scene 101362 ss0: placed 3 stages [297, 689, 1067] index 13/18 agent 578.3s
+[24/50   1860s] scene 101316 ss0: placed 3 stages [303, 929, 1341] index 17/18 agent 597.3s
+[25/50   2284s] scene 101401 ss0: placed 1 stages [298] index 3/17 agent 447.5s
+[26/50   2290s] scene 101410 ss0: placed 1 stages [310] index 3/18 agent 451.0s
+[27/50   2297s] scene 101364 ss0: placed 2 stages [255, 639] index 8/17 agent 461.2s
+[28/50   2299s] scene 101414 ss0: placed 1 stages [786] index 7/18 agent 451.6s
+[29/50   2301s] scene 101435 ss0: placed 1 stages [430] index 4/17 agent 441.5s
+[30/50   2305s] scene 101421 ss0: placed 3 stages [291, 768, 1550] index 13/18 agent 456.9s
+[31/50   2320s] scene 101453 ss0: placed 3 stages [327, 693, 1095] index 13/18 agent 451.2s
+[32/50   2322s] scene 101463 ss0: placed 2 stages [318, 1061] index 8/17 agent 436.8s
+[33/50   2735s] scene 101489 ss0: placed 1 stages [837] index 6/18 agent 421.1s
+[34/50   2745s] scene 101483 ss0: placed 3 stages [321, 738, 1522] index 14/18 agent 434.6s
+[35/50   2755s] scene 101503 ss0: placed 2 stages [427, 1086] index 8/18 agent 429.3s
+[36/50   2763s] scene 101492 ss0: placed 1 stages [341] index 6/18 agent 443.5s
+[37/50   2773s] scene 101523 ss0: placed 4 stages [255, 597, 997, 1400] index 12/17 agent 446.0s
+[38/50   2774s] scene 101532 ss0: placed 3 stages [298, 687, 1165] index 17/17 agent 427.0s
+[39/50   2785s] scene 101531 ss0: placed 2 stages [1065, 1417] index 10/18 agent 454.4s
+[40/50   2796s] scene 101535 ss0: placed 3 stages [308, 864, 1672] index 9/18 agent 448.2s
+[41/50   3072s] scene 101548 ss0: placed 4 stages [261, 622, 955, 1377] index 17/17 agent 315.4s
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

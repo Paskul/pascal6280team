@@ -1,0 +1,7 @@
+== (a) final_F defaults vs final_E
+A trace {} | B trace {}
+all 150 calls identical (actions, costs, RNG, index)
+== (b) final_F coherence 1 + squeeze 0.4 gated vs r6e_dev
+A trace {'sq:on': 1, 'sq:release': 1} | B trace {'sq:on': 1, 'sq:release': 1}
+all 220 calls identical (actions, costs, RNG, index)
+done

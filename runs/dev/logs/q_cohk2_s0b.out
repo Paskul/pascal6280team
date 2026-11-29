@@ -1,0 +1,1 @@
+=== 14:45:39 start r7_F_cohk2_s0b cells/r7b_dev.py {"escape": "home", "phase_sync": true, "phase_source": "vision", "phase_mode": "behind", "trace": true, "inv_penalty": 1.0, "coherence": 1.0, "coh_k": 2} first=200 seed=0

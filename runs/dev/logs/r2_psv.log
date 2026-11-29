@@ -1,0 +1,3 @@
+/home/mrsl/Desktop/Pascal/code/pascalteam-cis6280-final-project/runs/dev/cells/r2_dev_psv.py sha=8bbfbd441944 kind=plan cfg={'phase_sync': True, 'phase_source': 'vision', 'regrasp': True, 'regrasp_return': True, 'trace': True} jobs=100 (resumed 0)
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

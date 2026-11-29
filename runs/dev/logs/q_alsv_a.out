@@ -1,0 +1,1 @@
+=== 12:35:13 start r7_F_alsv_a cells/r7d_dev.py {"escape": "home", "phase_sync": true, "phase_source": "vision", "phase_mode": "behind", "trace": true, "inv_penalty": 1.0, "coherence": 1.0, "align": 1.0, "al_T": 8.0, "servo_al": 1.0} first=100 seed=0 scenes=50

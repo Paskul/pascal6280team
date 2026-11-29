@@ -1,0 +1,1 @@
+=== 20:27:51 start r6_E_sqv2_s0a cells/r6f_dev.py {"escape": "home", "phase_sync": true, "phase_source": "vision", "phase_mode": "behind", "trace": true, "inv_penalty": 1.0, "squeeze": 0.4, "sq_gate": 1.0, "sq_tower": true} first=100 seed=0

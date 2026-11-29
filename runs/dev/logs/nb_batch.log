@@ -1,0 +1,123 @@
+cell 7 updated (248 lines)
+froze GPU-0 dev workers:  37210 37209 72375 79029 87910 87915
+=== idea-bf16-sampler (agent_v5.py {"sample_dtype": "bf16"})
+[NbConvertApp] Making directory runs/idea-bf16-sampler
+[NbConvertApp] Converting notebook assignment/planning/colab.ipynb to notebook
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+[NbConvertApp] Writing 1298231 bytes to runs/idea-bf16-sampler/colab.executed.ipynb
+| Selection | ≥1 | ≥2 | ≥3 | 4 | Grasp | minutes |
+|---|---|---|---|---|---|---|
+| one sample, no goal | 1 | 1 | 1 | 0 | 1 | 0.6 |
+| 16 samples, subgoals, τ = 0.25 | 1 | 1 | 1 | 0 | 1 | 1.0 |
+(wall 101 s)
+cell 7 updated (163 lines)
+froze GPU-0 dev workers:  37210 37209 72375 79029 87910 87915
+=== idea02-pursuit-final (agent_v2.py {"sample_dtype": "bf16", "target": "pursuit", "cost": "final"})
+[NbConvertApp] Making directory runs/idea02-pursuit-final
+[NbConvertApp] Converting notebook assignment/planning/colab.ipynb to notebook
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+[NbConvertApp] Writing 1166389 bytes to runs/idea02-pursuit-final/colab.executed.ipynb
+| Selection | ≥1 | ≥2 | ≥3 | 4 | Grasp | minutes |
+|---|---|---|---|---|---|---|
+| one sample, no goal | 1 | 1 | 1 | 0 | 1 | 0.6 |
+| 16 samples, subgoals, τ = 0.25 | 0 | 0 | 0 | 0 | 1 | 0.9 |
+(wall 97 s)
+cell 7 updated (163 lines)
+froze GPU-0 dev workers:  37210 37209 72375 79029 87910 87915
+=== idea02-pursuit-path (agent_v2.py {"sample_dtype": "bf16", "target": "pursuit", "cost": "path"})
+[NbConvertApp] Making directory runs/idea02-pursuit-path
+[NbConvertApp] Converting notebook assignment/planning/colab.ipynb to notebook
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+[NbConvertApp] Writing 1298340 bytes to runs/idea02-pursuit-path/colab.executed.ipynb
+| Selection | ≥1 | ≥2 | ≥3 | 4 | Grasp | minutes |
+|---|---|---|---|---|---|---|
+| one sample, no goal | 1 | 1 | 1 | 0 | 1 | 0.6 |
+| 16 samples, subgoals, τ = 0.25 | 1 | 1 | 0 | 0 | 1 | 0.9 |
+(wall 99 s)
+cell 7 updated (250 lines)
+froze GPU-0 dev workers:  37210 37209 72375 79029 87910 87915
+=== idea05-tau05-path (agent_v5.py {"sample_dtype": "bf16", "tau_set": 0.5, "cost": "path"})
+[NbConvertApp] Making directory runs/idea05-tau05-path
+[NbConvertApp] Converting notebook assignment/planning/colab.ipynb to notebook
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+[NbConvertApp] Writing 1306361 bytes to runs/idea05-tau05-path/colab.executed.ipynb
+| Selection | ≥1 | ≥2 | ≥3 | 4 | Grasp | minutes |
+|---|---|---|---|---|---|---|
+| one sample, no goal | 1 | 1 | 1 | 0 | 1 | 0.6 |
+| 16 samples, subgoals, τ = 0.25 | 1 | 1 | 0 | 0 | 1 | 0.9 |
+(wall 97 s)
+cell 7 updated (251 lines)
+froze GPU-0 dev workers:  37210 37209 72375 79029 87910 87915
+=== idea07-tau05-warm (agent_v5.py {"sample_dtype": "bf16", "tau_set": 0.5, "warm": true, "guard": 0.1})
+[NbConvertApp] Making directory runs/idea07-tau05-warm
+[NbConvertApp] Converting notebook assignment/planning/colab.ipynb to notebook
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+[NbConvertApp] Writing 1280155 bytes to runs/idea07-tau05-warm/colab.executed.ipynb
+| Selection | ≥1 | ≥2 | ≥3 | 4 | Grasp | minutes |
+|---|---|---|---|---|---|---|
+| one sample, no goal | 1 | 1 | 1 | 0 | 1 | 0.6 |
+| 16 samples, subgoals, τ = 0.25 | 1 | 1 | 0 | 0 | 1 | 1.2 |
+(wall 118 s)
+cell 7 updated (250 lines)
+froze GPU-0 dev workers:  37210 37209 72375 79029 87910 87915
+=== idea07-warm (agent_v5.py {"sample_dtype": "bf16", "warm": true, "guard": 0.1})
+[NbConvertApp] Making directory runs/idea07-warm
+[NbConvertApp] Converting notebook assignment/planning/colab.ipynb to notebook
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+[NbConvertApp] Writing 1241473 bytes to runs/idea07-warm/colab.executed.ipynb
+| Selection | ≥1 | ≥2 | ≥3 | 4 | Grasp | minutes |
+|---|---|---|---|---|---|---|
+| one sample, no goal | 1 | 1 | 1 | 0 | 1 | 0.6 |
+| 16 samples, subgoals, τ = 0.25 | 1 | 1 | 0 | 0 | 1 | 1.2 |
+(wall 118 s)
+cell 7 updated (250 lines)
+froze GPU-0 dev workers:  37210 37209 72375 79029 87910 87915
+=== idea03-stall-release (agent_v5.py {"sample_dtype": "bf16", "stall_rho": 1.3, "stall_k": 24})
+[NbConvertApp] Making directory runs/idea03-stall-release
+[NbConvertApp] Converting notebook assignment/planning/colab.ipynb to notebook
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+[NbConvertApp] Writing 1272518 bytes to runs/idea03-stall-release/colab.executed.ipynb
+| Selection | ≥1 | ≥2 | ≥3 | 4 | Grasp | minutes |
+|---|---|---|---|---|---|---|
+| one sample, no goal | 1 | 1 | 1 | 0 | 1 | 0.6 |
+| 16 samples, subgoals, τ = 0.25 | 1 | 1 | 1 | 0 | 1 | 0.9 |
+(wall 100 s)
+cell 7 updated (250 lines)
+froze GPU-0 dev workers:  37210 37209 72375 79029 87910 87915
+=== idea13-abstain (agent_v5.py {"sample_dtype": "bf16", "abstain_rho": 1.5, "abstain_k": 24})
+[NbConvertApp] Making directory runs/idea13-abstain
+[NbConvertApp] Converting notebook assignment/planning/colab.ipynb to notebook
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+[NbConvertApp] Writing 1253866 bytes to runs/idea13-abstain/colab.executed.ipynb
+| Selection | ≥1 | ≥2 | ≥3 | 4 | Grasp | minutes |
+|---|---|---|---|---|---|---|
+| one sample, no goal | 1 | 1 | 1 | 0 | 1 | 0.6 |
+| 16 samples, subgoals, τ = 0.25 | 1 | 1 | 1 | 0 | 1 | 1.0 |
+(wall 101 s)
+cell 7 updated (249 lines)
+froze GPU-0 dev workers:  37210 37209 72375 79029 87910 87915
+=== idea14-mc-dropout4 (agent_v5.py {"sample_dtype": "bf16", "mc": 4})
+[NbConvertApp] Making directory runs/idea14-mc-dropout4
+[NbConvertApp] Converting notebook assignment/planning/colab.ipynb to notebook
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+[NbConvertApp] Writing 1269433 bytes to runs/idea14-mc-dropout4/colab.executed.ipynb
+| Selection | ≥1 | ≥2 | ≥3 | 4 | Grasp | minutes |
+|---|---|---|---|---|---|---|
+| one sample, no goal | 1 | 1 | 1 | 0 | 1 | 0.6 |
+| 16 samples, subgoals, τ = 0.25 | 1 | 1 | 0 | 0 | 1 | 1.0 |
+(wall 103 s)
+cell 7 updated (249 lines)
+froze GPU-0 dev workers:  37210 37209 72375 79029 87910 87915
+=== idea06-64-candidates (agent_v5.py {"sample_dtype": "bf16", "n_cand": 64})
+[NbConvertApp] Making directory runs/idea06-64-candidates
+[NbConvertApp] Converting notebook assignment/planning/colab.ipynb to notebook
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+[NbConvertApp] Writing 1170914 bytes to runs/idea06-64-candidates/colab.executed.ipynb
+| Selection | ≥1 | ≥2 | ≥3 | 4 | Grasp | minutes |
+|---|---|---|---|---|---|---|
+| one sample, no goal | 1 | 1 | 1 | 0 | 1 | 0.6 |
+| 16 samples, subgoals, τ = 0.25 | 1 | 0 | 0 | 0 | 1 | 1.4 |
+(wall 125 s)
+cell 7 updated (195 lines)
+ assignment/planning/colab.ipynb | 170 ++++++++++++++++++++++++++++++++++------
+ 1 file changed, 144 insertions(+), 26 deletions(-)

@@ -1,0 +1,33 @@
+=== r2-49-futures
+froze GPU-0 dev workers: 178656 178657 190294 190296 190303 190301
+| Selection | ≥1 | ≥2 | ≥3 | 4 | Grasp | minutes |
+|---|---|---|---|---|---|---|
+| one sample, no goal | 1 | 1 | 1 | 0 | 1 | 0.6 |
+| 16 samples, subgoals, τ = 0.25 | 1 | 1 | 0 | 0 | 1 | 1.5 |
+(wall 132 s)
+=== r2-53-regrasp
+froze GPU-0 dev workers: 178656 178657 190294 190296 190303 190301
+| Selection | ≥1 | ≥2 | ≥3 | 4 | Grasp | minutes |
+|---|---|---|---|---|---|---|
+| one sample, no goal | 1 | 1 | 1 | 0 | 1 | 0.6 |
+| 16 samples, subgoals, τ = 0.25 | 1 | 1 | 1 | 0 | 1 | 1.0 |
+(wall 101 s)
+=== r2-35-noise-mix
+froze GPU-0 dev workers: 178656 178657 190294 190296 190303 190301
+| Selection | ≥1 | ≥2 | ≥3 | 4 | Grasp | minutes |
+|---|---|---|---|---|---|---|
+| one sample, no goal | 1 | 1 | 1 | 0 | 1 | 0.6 |
+| 16 samples, subgoals, τ = 0.25 | 1 | 1 | 1 | 1 | 1 | 0.9 |
+(wall 98 s)
+=== r2-23-pyramid
+froze GPU-0 dev workers: 178656 178657 190294 190296 190303 190301
+| Selection | ≥1 | ≥2 | ≥3 | 4 | Grasp | minutes |
+|---|---|---|---|---|---|---|
+| one sample, no goal | 1 | 1 | 1 | 0 | 1 | 0.6 |
+| 16 samples, subgoals, τ = 0.25 | 1 | 1 | 0 | 0 | 1 | 1.3 |
+(wall 124 s)
+=== restore
+cell 7 updated (195 lines)
+ assignment/planning/colab.ipynb | 170 ++++++++++++++++++++++++++++++++++------
+ notesForRunning.md              |  82 +++++++++++++++++++
+ 2 files changed, 226 insertions(+), 26 deletions(-)

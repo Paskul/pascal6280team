@@ -1,0 +1,7 @@
+== (c) final_F (default coherence 1.0) vs r6b_dev coherence 1.0 (the r6_E_coh10 runs config)
+A trace {} | B trace {}
+all 200 calls identical (actions, costs, RNG, index)
+== (d) same, frame-stream check (subgoal frames, 60 steps)
+goal latents equal: True
+all 60 steps identical
+done

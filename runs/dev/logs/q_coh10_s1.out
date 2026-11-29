@@ -1,0 +1,2 @@
+=== 19:33:20 start r6_E_coh10_s1 cells/r6b_dev.py {"escape": "home", "phase_sync": true, "phase_source": "vision", "phase_mode": "behind", "trace": true, "inv_penalty": 1.0, "coherence": 1.0} first=200 seed=1
+=== 21:36:52 done r6_E_coh10_s1: 100 episodes

@@ -1,0 +1,26 @@
+/home/mrsl/Desktop/Pascal/code/pascalteam-cis6280-final-project/runs/dev/cells/r3_dev.py sha=7a82042fffd4 kind=plan cfg={'_sim_oracle': True} jobs=24 (resumed 0)
+[1/24   2516s] scene 101235 ss0: placed 0 stages [] index 7/18 agent 2472.1s
+[2/24   2799s] scene 101223 ss0: placed 1 stages [327] index 7/18 agent 2753.6s
+[3/24   2857s] scene 101282 ss0: placed 1 stages [293] index 7/17 agent 2811.0s
+[4/24   2880s] scene 101206 ss0: placed 1 stages [246] index 10/17 agent 2834.6s
+[5/24   2922s] scene 101180 ss0: placed 1 stages [299] index 2/18 agent 2876.5s
+[6/24   2992s] scene 101123 ss0: placed 1 stages [298] index 7/18 agent 2948.7s
+[7/24   2995s] scene 101361 ss0: placed 1 stages [306] index 7/18 agent 2949.1s
+[8/24   3084s] scene 101362 ss0: placed 1 stages [328] index 7/18 agent 3037.3s
+[9/24   3135s] scene 101128 ss0: placed 1 stages [1226] index 11/17 agent 3088.5s
+[10/24   3143s] scene 101137 ss0: placed 2 stages [334, 985] index 8/18 agent 3095.7s
+[11/24   3179s] scene 101260 ss0: placed 2 stages [263, 582] index 10/18 agent 3132.5s
+[12/24   3208s] scene 101177 ss0: placed 2 stages [291, 665] index 12/18 agent 3161.4s
+[13/24   3233s] scene 101086 ss0: placed 1 stages [340] index 8/21 agent 3190.0s
+[14/24   3391s] scene 101244 ss0: placed 2 stages [248, 559] index 11/17 agent 3343.3s
+[15/24   3396s] scene 101275 ss0: placed 2 stages [259, 623] index 11/18 agent 3348.4s
+[16/24   3413s] scene 101156 ss0: placed 2 stages [328, 804] index 11/18 agent 3365.7s
+[17/24   3523s] scene 101096 ss0: placed 4 stages [259, 589, 983, 1405] index 17/17 agent 3481.2s
+[18/24   3554s] scene 101310 ss0: placed 1 stages [254] index 7/18 agent 3505.5s
+[19/24   3658s] scene 101299 ss0: placed 2 stages [334, 718] index 16/18 agent 3609.5s
+[20/24   3821s] scene 101241 ss0: placed 3 stages [399, 729, 1093] index 14/18 agent 3772.4s
+[21/24   3947s] scene 101316 ss0: placed 3 stages [322, 660, 1099] index 17/18 agent 3898.9s
+[22/24   4108s] scene 101136 ss0: placed 4 stages [318, 900, 1320, 1688] index 15/18 agent 4059.6s
+[23/24   4113s] scene 101197 ss0: placed 3 stages [321, 647, 1111] index 15/21 agent 4068.4s
+[24/24   4998s] scene 101109 ss0: placed 1 stages [245] index 7/18 agent 4951.8s
+{"summary": {"episodes": 24, "mean": 1.75, "se": 0.21067524290009612, "reached": {"1": 0.9583333333333334, "2": 0.5, "3": 0.20833333333333334, "4": 0.08333333333333333}, "p2_given_1": 0.5217391304347826, "agent_s": 3323.1541666666667, "index_frac": 0.5648342670401494}, "origin": "/home/mrsl/Desktop/Pascal/code/pascalteam-cis6280-final-project/runs/dev/cells/r3_dev.py", "sha": "7a82042fffd4", "cfg": {"_sim_oracle": true}, "wall_s": 5001}

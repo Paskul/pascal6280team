@@ -1,0 +1,51 @@
+/home/mrsl/Desktop/Pascal/code/pascalteam-cis6280-final-project/runs/dev/cells/r7g_dev.py sha=441c3ca4dd83 kind=plan cfg={'escape': 'home', 'phase_sync': True, 'phase_source': 'vision', 'phase_mode': 'behind', 'trace': True, 'inv_penalty': 1.0, 'coherence': 1.0, 'lift_xy': 0.0, 'grip_xy': 0.0} jobs=50 (resumed 0)
+[1/50    656s] scene 101156 ss0: placed 1 stages [333] index 5/18 agent 602.5s
+[2/50    656s] scene 101136 ss0: placed 1 stages [327] index 7/18 agent 602.1s
+[3/50    659s] scene 101123 ss0: placed 1 stages [270] index 6/18 agent 610.3s
+[4/50    672s] scene 101086 ss0: placed 2 stages [286, 726] index 4/21 agent 622.8s
+[5/50    676s] scene 101109 ss0: placed 2 stages [247, 805] index 10/18 agent 622.9s
+[6/50    683s] scene 101096 ss0: placed 3 stages [611, 994, 1334] index 17/17 agent 629.5s
+[7/50    687s] scene 101137 ss0: placed 4 stages [309, 802, 1195, 1651] index 13/18 agent 632.2s
+[8/50    694s] scene 101128 ss0: placed 2 stages [301, 946] index 8/17 agent 639.6s
+[9/50   1242s] scene 101177 ss0: placed 2 stages [316, 798] index 4/18 agent 556.6s
+[10/50   1243s] scene 101197 ss0: placed 1 stages [473] index 6/21 agent 557.5s
+[11/50   1255s] scene 101206 ss0: placed 2 stages [246, 643] index 8/17 agent 553.5s
+[12/50   1258s] scene 101180 ss0: placed 3 stages [274, 673, 1059] index 15/18 agent 572.8s
+[13/50   1270s] scene 101241 ss0: placed 2 stages [323, 1651] index 9/18 agent 553.4s
+[14/50   1272s] scene 101223 ss0: placed 3 stages [321, 656, 1112] index 8/18 agent 565.5s
+[15/50   1280s] scene 101235 ss0: placed 2 stages [321, 654] index 12/18 agent 568.7s
+[16/50   1281s] scene 101244 ss0: placed 2 stages [255, 587] index 3/17 agent 559.4s
+[17/50   1803s] scene 101361 ss0: placed 0 stages [] index 0/18 agent 497.5s
+[18/50   1836s] scene 101260 ss0: placed 2 stages [258, 624] index 8/18 agent 565.9s
+[19/50   1842s] scene 101275 ss0: placed 2 stages [258, 606] index 3/18 agent 569.3s
+[20/50   1859s] scene 101299 ss0: placed 3 stages [380, 719, 1762] index 10/18 agent 571.1s
+[21/50   1884s] scene 101282 ss0: placed 1 stages [318] index 8/17 agent 597.1s
+[22/50   1898s] scene 101310 ss0: placed 2 stages [336, 1372] index 16/18 agent 600.0s
+[23/50   1901s] scene 101362 ss0: placed 1 stages [297] index 6/18 agent 592.6s
+[24/50   1905s] scene 101316 ss0: placed 3 stages [307, 818, 1791] index 10/18 agent 603.7s
+[25/50   2351s] scene 101364 ss0: placed 2 stages [257, 614] index 8/17 agent 520.5s
+[26/50   2369s] scene 101414 ss0: placed 0 stages [] index 0/18 agent 482.7s
+[27/50   2377s] scene 101401 ss0: placed 2 stages [297, 638] index 8/17 agent 513.7s
+[28/50   2388s] scene 101410 ss0: placed 2 stages [325, 686] index 10/18 agent 519.2s
+[29/50   2405s] scene 101435 ss0: placed 2 stages [435, 1335] index 5/17 agent 480.3s
+[30/50   2410s] scene 101421 ss0: placed 2 stages [287, 1091] index 3/18 agent 499.4s
+[31/50   2422s] scene 101463 ss0: placed 2 stages [321, 1636] index 8/17 agent 491.7s
+[32/50   2430s] scene 101453 ss0: placed 3 stages [326, 755, 1238] index 8/18 agent 503.2s
+[33/50   2805s] scene 101489 ss0: placed 1 stages [565] index 5/18 agent 413.7s
+[34/50   2805s] scene 101483 ss0: placed 2 stages [322, 757] index 5/18 agent 428.8s
+[35/50   2831s] scene 101492 ss0: placed 2 stages [339, 658] index 11/18 agent 429.3s
+[36/50   2845s] scene 101503 ss0: placed 2 stages [427, 1083] index 3/18 agent 431.1s
+[37/50   2856s] scene 101523 ss0: placed 2 stages [254, 611] index 9/17 agent 426.3s
+[38/50   2862s] scene 101531 ss0: placed 1 stages [1097] index 4/18 agent 428.2s
+[39/50   2884s] scene 101532 ss0: placed 3 stages [299, 733, 1373] index 9/17 agent 437.5s
+[40/50   2894s] scene 101535 ss0: placed 2 stages [308, 665] index 7/18 agent 440.2s
+[41/50   3257s] scene 101555 ss0: placed 1 stages [323] index 6/18 agent 426.7s
+[42/50   3264s] scene 101548 ss0: placed 4 stages [261, 611, 1030, 1434] index 12/17 agent 433.0s
+[43/50   3286s] scene 101564 ss0: placed 3 stages [315, 696, 1511] index 15/17 agent 429.1s
+[44/50   3291s] scene 101568 ss0: placed 2 stages [265, 629] index 8/18 agent 420.5s
+[45/50   3320s] scene 101573 ss0: placed 0 stages [] index 2/17 agent 441.3s
+[46/50   3334s] scene 101574 ss0: placed 2 stages [288, 1388] index 3/21 agent 449.5s
+[47/50   3356s] scene 101585 ss0: placed 2 stages [456, 1726] index 9/18 agent 449.3s
+[48/50   3357s] scene 101593 ss0: placed 3 stages [323, 652, 1004] index 8/18 agent 438.9s
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

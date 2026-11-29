@@ -1,0 +1,12 @@
+/home/mrsl/Desktop/Pascal/code/pascalteam-cis6280-final-project/runs/dev/harness/agent_v3.py sha=50dd7400b380 kind=plan cfg={'sample_dtype': 'bf16', 'tau_set': 0.5, 'warm': True, 'guard': 0.1, 'trace': True} jobs=32 (resumed 0)
+[1/32    297s] scene 100035 ss0: placed 1 stages [256] index 15/17 agent 275.6s
+[2/32    304s] scene 100038 ss0: placed 2 stages [361, 733] index 12/18 agent 281.4s
+[3/32    570s] scene 100057 ss0: placed 0 stages [] index 7/17 agent 257.7s
+[4/32    600s] scene 100060 ss0: placed 1 stages [407] index 7/18 agent 281.0s
+[5/32    739s] scene 100069 ss0: placed 4 stages [237, 542, 883, 1434] index 18/18 agent 153.9s
+[6/32    857s] scene 100072 ss0: placed 1 stages [323] index 7/18 agent 243.8s
+[7/32    947s] scene 100078 ss0: placed 1 stages [346] index 17/18 agent 193.4s
+[8/32   1090s] scene 100085 ss0: placed 0 stages [] index 13/18 agent 221.3s
+[9/32   1179s] scene 100087 ss0: placed 1 stages [296] index 14/18 agent 218.0s
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

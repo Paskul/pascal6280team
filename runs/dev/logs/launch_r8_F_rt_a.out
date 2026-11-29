@@ -1,0 +1,2 @@
+=== 10:35:56 start r8_F_rt_a cells/r8b_dev.py {"retarget": true, "rt_wa": 3, "rt_wc": 3, "om_off": [-0.034, 0.006], "trace": true} first=100 seed=0 scenes=50
+=== 11:24:58 done r8_F_rt_a: 50 episodes

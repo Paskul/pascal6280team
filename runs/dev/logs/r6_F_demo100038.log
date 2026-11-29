@@ -1,0 +1,10 @@
+/home/mrsl/Desktop/Pascal/code/pascalteam-cis6280-final-project/runs/dev/cells/r6b_dev.py sha=c0cc9dbc4195 kind=plan cfg={'escape': 'home', 'phase_sync': True, 'phase_source': 'vision', 'phase_mode': 'behind', 'trace': True, 'inv_penalty': 1.0, 'coherence': 1.0} jobs=8 (resumed 0)
+[1/8    538s] scene 100038 ss7: placed 4 stages [282, 661, 1082, 1478] index 18/18 agent 514.8s
+[2/8    613s] scene 100038 ss4: placed 1 stages [463] index 8/18 agent 589.1s
+[3/8    617s] scene 100038 ss3: placed 1 stages [887] index 3/18 agent 594.1s
+[4/8    617s] scene 100038 ss5: placed 3 stages [531, 894, 1465] index 8/18 agent 590.9s
+[5/8    617s] scene 100038 ss6: placed 2 stages [295, 635] index 8/18 agent 594.8s
+[6/8    620s] scene 100038 ss1: placed 1 stages [341] index 3/18 agent 595.3s
+[7/8    620s] scene 100038 ss0: placed 1 stages [1642] index 4/18 agent 597.9s
+[8/8    625s] scene 100038 ss2: placed 2 stages [282, 654] index 8/18 agent 601.7s
+{"summary": {"episodes": 8, "mean": 1.875, "se": 0.3980981573144277, "reached": {"1": 1.0, "2": 0.5, "3": 0.25, "4": 0.125}, "p2_given_1": 0.5, "agent_s": 584.825, "index_frac": 0.41666666666666663}, "origin": "/home/mrsl/Desktop/Pascal/code/pascalteam-cis6280-final-project/runs/dev/cells/r6b_dev.py", "sha": "c0cc9dbc4195", "cfg": {"escape": "home", "phase_sync": true, "phase_source": "vision", "phase_mode": "behind", "trace": true, "inv_penalty": 1.0, "coherence": 1.0}, "wall_s": 627}

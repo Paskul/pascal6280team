@@ -1,0 +1,1 @@
+=== 14:07:06 start r7_F_ac03_a cells/r7e_dev.py {"escape": "home", "phase_sync": true, "phase_source": "vision", "phase_mode": "behind", "trace": true, "inv_penalty": 1.0, "coherence": 1.0, "al_act": 0.3, "al_T": 6.0} first=100 seed=0 scenes=50

@@ -1,0 +1,34 @@
+/home/mrsl/Desktop/Pascal/code/pascalteam-cis6280-final-project/runs/dev/cells/r5_dev.py sha=7b74e7094dda kind=plan cfg={'escape': 'home', 'phase_sync': True, 'phase_source': 'vision', 'phase_mode': 'behind', 'trace': True, 'n_candidates': 8} jobs=32 (resumed 0)
+[1/32    261s] scene 101489 ss0: placed 1 stages [777] index 7/18 agent 235.8s
+[2/32    263s] scene 101573 ss0: placed 0 stages [] index 2/17 agent 239.3s
+[3/32    266s] scene 101531 ss0: placed 1 stages [819] index 6/18 agent 240.7s
+[4/32    267s] scene 101568 ss0: placed 0 stages [] index 3/18 agent 242.6s
+[5/32    267s] scene 101492 ss0: placed 2 stages [338, 656] index 8/18 agent 241.5s
+[6/32    267s] scene 101535 ss0: placed 1 stages [326] index 7/18 agent 240.9s
+[7/32    267s] scene 101593 ss0: placed 2 stages [311, 585] index 8/18 agent 239.2s
+[8/32    269s] scene 101564 ss0: placed 1 stages [342] index 7/17 agent 243.6s
+[9/32    270s] scene 101548 ss0: placed 0 stages [] index 1/17 agent 244.7s
+[10/32    272s] scene 101555 ss0: placed 1 stages [295] index 6/18 agent 246.7s
+[11/32    274s] scene 101503 ss0: placed 1 stages [1267] index 7/18 agent 243.8s
+[12/32    274s] scene 101483 ss0: placed 2 stages [328, 1154] index 8/18 agent 248.9s
+[13/32    275s] scene 101532 ss0: placed 1 stages [309] index 4/17 agent 249.1s
+[14/32    276s] scene 101523 ss0: placed 4 stages [274, 646, 1050, 1497] index 5/17 agent 247.3s
+[15/32    284s] scene 101585 ss0: placed 3 stages [340, 1133, 1559] index 16/18 agent 256.2s
+[16/32    284s] scene 101574 ss0: placed 2 stages [309, 749] index 3/21 agent 256.3s
+[17/32    588s] scene 101606 ss0: placed 4 stages [292, 640, 1033, 1446] index 18/18 agent 304.4s
+[18/32    664s] scene 101744 ss0: placed 1 stages [894] index 3/18 agent 366.4s
+[19/32    670s] scene 101647 ss0: placed 1 stages [751] index 7/18 agent 381.2s
+[20/32    679s] scene 101697 ss0: placed 2 stages [238, 997] index 7/18 agent 388.9s
+[21/32    681s] scene 101731 ss0: placed 0 stages [] index 0/18 agent 385.8s
+[22/32    691s] scene 101691 ss0: placed 2 stages [265, 641] index 8/18 agent 401.1s
+[23/32    691s] scene 101634 ss0: placed 2 stages [386, 1434] index 3/18 agent 404.5s
+[24/32    694s] scene 101797 ss0: placed 2 stages [859, 1224] index 9/18 agent 392.4s
+[25/32    696s] scene 101800 ss0: placed 0 stages [] index 0/18 agent 389.2s
+[26/32    696s] scene 101663 ss0: placed 3 stages [253, 648, 1067] index 12/17 agent 401.3s
+[27/32    700s] scene 101726 ss0: placed 3 stages [294, 581, 927] index 8/17 agent 405.7s
+[28/32    701s] scene 101730 ss0: placed 2 stages [301, 584] index 1/18 agent 407.3s
+[29/32    706s] scene 101682 ss0: placed 4 stages [322, 623, 993, 1573] index 13/17 agent 411.9s
+[30/32    715s] scene 101808 ss0: placed 0 stages [] index 2/18 agent 409.6s
+[31/32    721s] scene 101787 ss0: placed 1 stages [246] index 3/18 agent 420.7s
+[32/32    723s] scene 101782 ss0: placed 3 stages [285, 744, 1111] index 13/18 agent 424.4s
+{"summary": {"episodes": 32, "mean": 1.625, "se": 0.2141656729820887, "reached": {"1": 0.8125, "2": 0.5, "3": 0.21875, "4": 0.09375}, "p2_given_1": 0.6153846153846154, "agent_s": 319.10625000000005, "index_frac": 0.3604691876750701}, "origin": "/home/mrsl/Desktop/Pascal/code/pascalteam-cis6280-final-project/runs/dev/cells/r5_dev.py", "sha": "7b74e7094dda", "cfg": {"escape": "home", "phase_sync": true, "phase_source": "vision", "phase_mode": "behind", "trace": true, "n_candidates": 8}, "wall_s": 725}

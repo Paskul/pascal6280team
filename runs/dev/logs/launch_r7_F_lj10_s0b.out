@@ -1,0 +1,1 @@
+=== 18:57:36 start r7_F_lj10_s0b cells/r7l_dev.py {"escape": "home", "phase_sync": true, "phase_source": "vision", "phase_mode": "behind", "trace": true, "inv_penalty": 1.0, "coherence": 1.0, "ljerk": 1.0} first=200 seed=0

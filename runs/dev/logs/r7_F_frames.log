@@ -1,0 +1,23 @@
+/home/mrsl/Desktop/Pascal/code/pascalteam-cis6280-final-project/runs/dev/cells/final_F.py sha=b97ed99173e9 kind=plan cfg={} jobs=32 (resumed 0)
+[1/32    454s] scene 100060 ss0: placed 1 stages [580] index 4/18 agent 414.6s
+[2/32    456s] scene 100078 ss0: placed 2 stages [318, 647] index 8/18 agent 416.5s
+[3/32    460s] scene 100085 ss0: placed 1 stages [783] index 3/18 agent 422.9s
+[4/32    465s] scene 100035 ss0: placed 1 stages [257] index 3/17 agent 429.5s
+[5/32    474s] scene 100038 ss0: placed 1 stages [1642] index 4/18 agent 437.9s
+[6/32    477s] scene 100057 ss0: placed 1 stages [314] index 8/17 agent 438.2s
+[7/32    485s] scene 100069 ss0: placed 3 stages [208, 507, 1575] index 15/18 agent 446.3s
+[8/32    488s] scene 100072 ss0: placed 2 stages [370, 1009] index 10/18 agent 449.2s
+[9/32    909s] scene 100087 ss0: placed 2 stages [255, 613] index 7/18 agent 427.6s
+[10/32    918s] scene 100102 ss0: placed 3 stages [258, 567, 947] index 3/18 agent 430.9s
+[11/32    932s] scene 100098 ss0: placed 3 stages [299, 647, 1043] index 13/18 agent 448.5s
+[12/32    946s] scene 100137 ss0: placed 3 stages [318, 650, 1022] index 17/17 agent 452.6s
+[13/32   1022s] scene 100145 ss0: placed 2 stages [350, 716] index 7/18 agent 521.3s
+[14/32   1032s] scene 100152 ss0: placed 2 stages [318, 1231] index 10/21 agent 526.9s
+[15/32   1045s] scene 100164 ss0: placed 3 stages [285, 616, 1072] index 13/18 agent 531.0s
+[16/32   1061s] scene 100166 ss0: placed 4 stages [312, 675, 1073, 1466] index 12/18 agent 545.7s
+[17/32   1484s] scene 100175 ss0: placed 4 stages [258, 613, 1019, 1523] index 17/17 agent 535.6s
+[18/32   1557s] scene 100183 ss0: placed 2 stages [291, 759] index 8/18 agent 595.4s
+[19/32   1561s] scene 100169 ss0: placed 4 stages [318, 843, 1158, 1782] index 18/18 agent 617.2s
+[20/32   1572s] scene 100186 ss0: placed 1 stages [1279] index 7/18 agent 597.5s
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

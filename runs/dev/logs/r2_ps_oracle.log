@@ -1,0 +1,15 @@
+/home/mrsl/Desktop/Pascal/code/pascalteam-cis6280-final-project/runs/dev/cells/r2_dev_ps.py sha=c8d3af4e9e32 kind=plan cfg={'phase_sync': True, 'trace': True} jobs=100 (resumed 0)
+[1/100    318s] scene 101123 ss0: placed 1 stages [434] index 3/18 agent 289.2s
+[2/100    319s] scene 101109 ss0: placed 2 stages [315, 641] index 4/18 agent 288.9s
+[3/100    319s] scene 101096 ss0: placed 1 stages [279] index 4/17 agent 289.3s
+[4/100    322s] scene 101086 ss0: placed 3 stages [337, 642, 1449] index 7/21 agent 291.3s
+[5/100    540s] scene 101136 ss0: placed 1 stages [338] index 5/18 agent 205.9s
+[6/100    541s] scene 101128 ss0: placed 0 stages [] index 0/17 agent 205.7s
+[7/100    542s] scene 101156 ss0: placed 1 stages [364] index 0/18 agent 203.6s
+[8/100    542s] scene 101137 ss0: placed 2 stages [362, 810] index 11/18 agent 204.2s
+[9/100    638s] scene 101177 ss0: placed 1 stages [261] index 4/18 agent 86.3s
+[10/100    644s] scene 101180 ss0: placed 3 stages [284, 831, 1181] index 5/18 agent 88.9s
+[11/100    653s] scene 101197 ss0: placed 1 stages [325] index 4/21 agent 99.4s
+[12/100    654s] scene 101206 ss0: placed 1 stages [260] index 4/17 agent 100.0s
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

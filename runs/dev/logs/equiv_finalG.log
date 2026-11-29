@@ -1,0 +1,7 @@
+== (e) final_G (defaults: coherence 1.0, term_win 3) vs r7b_dev term_win 3 (the r7_F_tw3 runs config)
+A trace {'esc:probe': 1, 'esc:retreat': 1, 'esc:reset': 1} | B trace {'esc:probe': 1, 'esc:retreat': 1, 'esc:reset': 1}
+all 200 calls identical (actions, costs, RNG, index)
+== (f) final_G with term_win 1 vs final_F
+A trace {} | B trace {}
+all 120 calls identical (actions, costs, RNG, index)
+done
