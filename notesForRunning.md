@@ -2,6 +2,8 @@
 
 **Final write-up (2026-11-28): `finalResults.md` at the repo root** — the project history, the final planner (`final_H`), results, and why we stopped. This file remains the detailed running log.
 
+**Official benchmark (2026-11-30):** `final_H` scores **3.09 mean boxes** on the 300 val scenes × sample seeds 0, 2, 3 (3.17 / 3.04 / 3.08; 95% CI 3.01 … 3.18), against 1.41 for the original planner and 1.27 for the policy alone. It ran through the official `evaluate.py` with a new `--agent-source assignment/planning/colab.ipynb` flag. Compute ratio: 0.56 (98.6 vs 176.2 ms per decision). Results, config and method are at the top of `finalResults.md`; files are in `runs/official-val300/` and `runs/official-val300-timing/`.
+
 Verified 2026-11-23 on this machine (2× RTX A5000). No repo code was changed to get it running.
 
 ## Training options and machine speed (2026-11-28, late; measurements only, no runs, cell 7 unchanged)

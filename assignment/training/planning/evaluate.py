@@ -7,7 +7,9 @@ arguments; every (checkpoint, config, sample_seed) tuple writes its own JSON rep
 """
 import argparse
 from collections import Counter
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, as_completed
+import hashlib
+import inspect
 import json
 import multiprocessing as mp
 import os
@@ -19,6 +21,7 @@ import numpy as np
 
 _worker = {}
 _goals = {}
+_agent_source = {}
 
 
 def summarize(results, target):
@@ -47,7 +50,7 @@ def code_version():
     return commit + ('-dirty' if dirty else '')
 
 
-def init_worker(counter, gpus):
+def init_worker(counter, gpus, agent_source=None):
     with counter.get_lock():
         rank = counter.value
         counter.value += 1
@@ -55,8 +58,26 @@ def init_worker(counter, gpus):
     os.environ['MUJOCO_GL'] = 'egl'
     os.environ['MUJOCO_EGL_DEVICE_ID'] = str(gpu)
     os.environ['CUDA_VISIBLE_DEVICES'] = str(gpu)
+    _agent_source['path'] = agent_source
     import torch
     torch.set_num_threads(1)
+
+
+def load_agent_class(source):
+    """GoalPlanningAgent as defined in `source`, a .py file or a notebook (the one code cell defining the class,
+    e.g. cell 7 of assignment/planning/colab.ipynb), and that source text."""
+    path = Path(source)
+    if path.suffix == '.ipynb':
+        cells = [''.join(c['source']) for c in json.loads(path.read_text())['cells'] if c['cell_type'] == 'code']
+        found = [text for text in cells if 'class GoalPlanningAgent' in text]
+        if len(found) != 1:
+            raise ValueError(f'{path}: expected one code cell defining GoalPlanningAgent, found {len(found)}')
+        text = found[0]
+    else:
+        text = path.read_text()
+    namespace = {'__name__': 'agent_source'}
+    exec(compile(text, str(path), 'exec'), namespace)
+    return namespace['GoalPlanningAgent'], text
 
 
 def make_agent(kind, checkpoint, world_model, config):
@@ -64,6 +85,8 @@ def make_agent(kind, checkpoint, world_model, config):
     if key not in _worker:
         _worker.clear()
         from assignment.training.planning.agent import GoalPlanningAgent, LatentPolicyAgent
+        if kind == 'goal' and _agent_source.get('path'):
+            GoalPlanningAgent = load_agent_class(_agent_source['path'])[0]
         kwargs = dict(config)
         if world_model:
             kwargs.setdefault('world_model', world_model)
@@ -170,9 +193,21 @@ def main():
                    help='Comma-separated physical GPU ids; each worker sets CUDA_VISIBLE_DEVICES to one of them')
     p.add_argument('--workers', type=int, default=8)
     p.add_argument('--out-dir', type=Path, default=None, help='Defaults to <checkpoint dir>/eval')
+    p.add_argument('--agent-source', type=Path, default=None,
+                   help='With --kind goal: build GoalPlanningAgent from this .py file or notebook (the code cell that '
+                        'defines the class, e.g. assignment/planning/colab.ipynb) instead of agent.py')
     args = p.parse_args()
     if args.kind == 'goal' and args.goals is None:
         p.error('--kind goal requires --goals')
+    agent_source = None
+    if args.agent_source:
+        if args.kind != 'goal':
+            p.error('--agent-source requires --kind goal')
+        cls, text = load_agent_class(args.agent_source)
+        defaults = {k: v.default for k, v in inspect.signature(cls.__init__).parameters.items()
+                    if v.default is not inspect.Parameter.empty}
+        agent_source = dict(path=str(args.agent_source), sha256=hashlib.sha256(text.encode()).hexdigest(),
+                            defaults=json.loads(json.dumps(defaults, default=str)))
     from assignment.training.data.signals import scene_split
     seeds, seed = [], args.start_seed
     while len(seeds) < args.scenes:
@@ -184,7 +219,8 @@ def main():
     gpus = [int(g) for g in args.gpus.split(',')]
     wm = str(args.world_model) if args.world_model else None
     with ProcessPoolExecutor(args.workers, mp_context=ctx, initializer=init_worker,
-                             initargs=(ctx.Value('i', 0), gpus)) as pool:
+                             initargs=(ctx.Value('i', 0), gpus,
+                                       agent_source and str(args.agent_source.resolve()))) as pool:
         for checkpoint in args.checkpoints:
             for config in map(json.loads, args.configs):
                 for sample_seed in args.sample_seeds:
@@ -194,6 +230,8 @@ def main():
                         name += f'.wm-{args.world_model.parent.name}-{args.world_model.stem}'
                     if args.goals:
                         name += f'.{args.goals.parent.name}'
+                    if agent_source:
+                        name += f'.agent-{args.agent_source.stem}'
                     name += f'.seed{args.start_seed}-n{args.scenes}-h{args.horizon}'
                     if sample_seed:
                         name += f'.sample{sample_seed}'
@@ -202,13 +240,26 @@ def main():
                              str(out_dir/'videos'/f'{name}.s{s}.mp4') if i < args.videos else None,
                              args.goals and str(args.goals), sample_seed)
                             for i, s in enumerate(seeds)]
-                    results = list(pool.map(run_episode, jobs))
+                    # Same jobs and order as pool.map; each episode is also logged as it finishes (progress, crash safety).
+                    out_dir.mkdir(parents=True, exist_ok=True)
+                    futures = [pool.submit(run_episode, job) for job in jobs]
+                    with open(out_dir/f'{name}.episodes.jsonl', 'w') as log:
+                        for k, future in enumerate(as_completed(futures), 1):
+                            r = future.result()
+                            log.write(json.dumps(r)+'\n')
+                            log.flush()
+                            print(f"[{time.strftime('%H:%M:%S')} {k}/{len(jobs)}] sample_seed {sample_seed} "
+                                  f"scene {r['scene_seed']}: max_placed {r['max_placed']} steps {r['steps']} "
+                                  f"agent_s {r['agent_s']}", flush=True)
+                    results = [future.result() for future in futures]
                     summary = summarize(results, args.target_count)
                     summary['mean_max_placed'] = float(np.mean([r['max_placed'] for r in results]))
                     report = dict(code=code_version(), kind=args.kind, policy=str(checkpoint), world_model=wm, config=config, split=args.split,
                                   goals=args.goals and str(args.goals), sample_seed=sample_seed,
                                   seeds=[seeds[0], seeds[-1]], task=task, summary=summary,
                                   wall_s=round(time.time()-t0, 1), episodes=results)
+                    if agent_source:
+                        report['agent_source'] = agent_source
                     out_dir.mkdir(parents=True, exist_ok=True)
                     (out_dir/f'{name}.json').write_text(json.dumps(report, indent=1))
                     print(json.dumps(dict(policy=str(checkpoint), config=config, sample_seed=sample_seed,

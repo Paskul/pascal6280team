@@ -1,0 +1,36 @@
+## Table (README format)
+
+| Selection | ≥1 | ≥2 | ≥3 | 4 | Grasp | Mean boxes |
+|---|---|---|---|---|---|---|
+| one sample, no goal (official report) | 81.4% | 35.7% | 8.6% | 1.1% | 99.4% | 1.27 |
+| 16 samples, subgoals every 80 steps, τ = 0.25 (official report) | 85.2% | 41.4% | 11.8% | 2.4% | 99.1% | 1.41 |
+| **final_H (ours)** | 98.7% | 91.8% | 70.1% | 48.9% | 100.0% | 3.09 |
+
+## Per seed
+
+| Sample seed | ours | ≥1 | ≥2 | ≥3 | 4 | grasp | policy alone | original planner |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 3.17 | 0.987 | 0.933 | 0.730 | 0.517 | 1.000 | 1.213 | 1.440 |
+| 2 | 3.04 | 0.983 | 0.907 | 0.673 | 0.473 | 1.000 | 1.280 | 1.413 |
+| 3 | 3.08 | 0.990 | 0.913 | 0.700 | 0.477 | 1.000 | 1.310 | 1.373 |
+
+## Precision
+
+ours: mean 3.094, SE 0.035 (episodes), scene-bootstrap 95% CI 3.01 … 3.18
+seeds 2+3 only (never used in development): 3.058, CI 2.96 … 3.15
+seed 0 only: 3.167
+vs original planner (paired by scene and seed, 900 pairs): Δ +1.686 ± 0.047 SE, scene-bootstrap 95% CI +1.58 … +1.79, W/T/L 720/113/67, ratio 2.20x
+vs policy alone (paired by scene and seed, 900 pairs): Δ +1.827 ± 0.046 SE, scene-bootstrap 95% CI +1.72 … +1.93, W/T/L 743/107/50, ratio 2.44x
+(check: official planner vs policy alone Δ +0.141, CI +0.06 … +0.22; README: +0.14, 0.06–0.22)
+
+## Run facts
+
+seed 0: wall 78.7 min, code d9f9a7b6d83ee2886bf943cf8a3a2dfa5ba9ffec-dirty, agent sha256 81a869dddcbfaadf, agent_s/call under load 1437 ms, success (4 boxes, early stop) 0.420, mean steps 1612
+seed 2: wall 80.1 min, code d9f9a7b6d83ee2886bf943cf8a3a2dfa5ba9ffec-dirty, agent sha256 81a869dddcbfaadf, agent_s/call under load 1427 ms, success (4 boxes, early stop) 0.350, mean steps 1640
+seed 3: wall 78.8 min, code d9f9a7b6d83ee2886bf943cf8a3a2dfa5ba9ffec-dirty, agent sha256 81a869dddcbfaadf, agent_s/call under load 1437 ms, success (4 boxes, early stop) 0.387, mean steps 1622
+
+## Compute ratio (one worker, same idle GPU, same 3 scenes, seed 0)
+
+final_H: 98.6 ms per agent.step call (904 calls; per episode agent_s [26.1, 35.6, 27.4], max_placed [4, 3, 4], steps [1324, 1795, 1397], seconds [39.2, 51.5, 40.5])
+baseline: 176.2 ms per agent.step call (1077 calls; per episode agent_s [67.7, 63.1, 59.0], max_placed [3, 1, 2], steps [1795, 1795, 1795], seconds [81.7, 74.9, 71.7])
+compute ratio (final_H / original planner, time per decision): 0.56

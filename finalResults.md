@@ -1,5 +1,107 @@
 # Final results: the planning track (four-box stacking with a latent world model)
 
+## Official results (30 Nov 2026): 300 validation scenes × sample seeds 0, 2 and 3
+
+**On the official benchmark, `final_H` stacks 3.09 boxes per episode: 2.2× the original planner (1.41) and 2.4× the policy alone (1.27).** It stacks all four boxes in 49% of episodes; the original planner did so in 2.4%. We ran the course's own `evaluate.py` with the training README's Stage 5 command (`--scenes 300 --sample-seeds 0 2 3`). The scenes, seeds, horizon, target count and metric are unchanged. The only change is how `evaluate.py` builds the agent: it loads `GoalPlanningAgent` from cell 7 of the notebook.
+
+| Selection | ≥1 | ≥2 | ≥3 | 4 | Grasp | Mean boxes |
+|---|---|---|---|---|---|---|
+| one sample, no goal (`LatentPolicyAgent`): official baseline | 81.4% | 35.7% | 8.6% | 1.1% | 99.4% | 1.27 |
+| 16 samples, subgoals every 80 steps, τ = 0.25 (`GoalPlanningAgent`): official baseline | 85.2% | 41.4% | 11.8% | 2.4% | 99.1% | 1.41 |
+| **`final_H`, ours (cell 7)** | **98.7%** | **91.8%** | **70.1%** | **48.9%** | **100.0%** | **3.09** |
+
+The columns are the README's. ≥1 to 4 give the share of episodes whose goal-zone stack reaches at least that many boxes at some point. Grasp is the share of episodes in which the hand grasps a box, and Mean boxes is the average peak stack. The baseline rows are the README's numbers. Recomputed from the authors' per-episode reports (Hugging Face, `eval/planning-val300/`), they match to the last digit.
+
+- **+1.69 boxes per episode over the original planner** (± 0.05 SE; 95% CI +1.58 … +1.79). Paired by scene and seed over all 900 episodes, `final_H` stacks more boxes in 720 pairs, the same in 113 and fewer in 67. Over the policy alone the gain is +1.83 (CI +1.72 … +1.93). The CIs come from a scene bootstrap. The same bootstrap reproduces the README's own planning gain exactly: +0.14 (0.06–0.22).
+- **By seed:**
+
+  | Sample seed | `final_H` | ≥1 / ≥2 / ≥3 / 4 | Original planner (official) | Policy alone (official) |
+  |---|---|---|---|---|
+  | 0 | 3.17 | 98.7 / 93.3 / 73.0 / 51.7% | 1.44 | 1.21 |
+  | 2 | 3.04 | 98.3 / 90.7 / 67.3 / 47.3% | 1.41 | 1.28 |
+  | 3 | 3.08 | 99.0 / 91.3 / 70.0 / 47.7% | 1.37 | 1.31 |
+  | **All 900** | **3.09** (95% CI 3.01 … 3.18) | 98.7 / 91.8 / 70.1 / 48.9% | 1.41 | 1.27 |
+
+- **The fresh seeds score slightly lower.** Development used sample seeds 0 and 1 only. On seeds 2 and 3 (600 episodes, used before only for the demo scene) `final_H` scores **3.06** (CI 2.96 … 3.15), against 3.17 on seed 0. Our development estimate of 3.16 (CI 3.05 … 3.27) was therefore about 0.1 optimistic. The gap is within the seed-to-seed spread of the baselines (1.21–1.31 and 1.37–1.44).
+- **It is the same agent we developed.** 250 of the seed-0 episodes (val idx 0–149 and 200–299) were also run in the dev harness, and the official run reproduces all of them exactly: same box count, same placement steps, same episode length.
+
+### Config
+- **Agent:** `final_H`, the `GoalPlanningAgent` class in cell 7 of `assignment/planning/colab.ipynb` (sha256 `81a869dd…`; identical to `runs/dev/cells/final_H.py`).
+- **Frozen files, as downloaded:**
+  - policy `checkpoints/policy/df-smwm-c1-sigma04/policy.pt`;
+  - world model `checkpoints/jepa/smwm-c3/model.pt`;
+  - subgoals `dataset/goals/scripted-val300-every80/goals.npz`.
+- **Constructor arguments** (`--configs`, the same as the README's row 2 and notebook cell 8): `{"candidates": 16, "generate": 16, "execute": 1, "tau": 0.25}`.
+- **Settings inside the class.** These are its defaults; every report also stores them under `agent_source.defaults`. Section 6 describes each.
+
+  | Setting | Value | Role |
+  |---|---|---|
+  | `switch_tau` | 0.5 | subgoal switching threshold, used instead of τ = 0.25 |
+  | `bf16_sampling` | on | policy sampler in bf16 |
+  | `stage_jump` | on | jump the subgoal index forward when the images show a taller tower |
+  | `escape`, `escape_d`, `escape_max` | `"home"`, 500 steps, 3 | stall escape to the start pose |
+  | `inv_penalty` | 1.0 | inverse-dynamics consistency penalty |
+  | `coherence`, `coh_k` | 1.0, 4 blocks | coherence with the previous plan |
+  | `stage_move` (`sm_hover`, `sm_off`, `sm_up`, `sm_v`) | on (22 cm, (−3.4, +0.6) cm, 4 cm, 0.8) | choose the next box and put the hand above it |
+  | candidates per decision | 16 | as the baseline |
+  | off | — | stall release, path cost, warm start, MC dropout, grip squeeze (tested, not adopted) |
+
+- **Benchmark settings (unchanged):**
+  - the first 300 validation scenes from seed 100000 (100035 … 103240);
+  - sample seeds 0, 2 and 3 (episode seed = scene + 10⁶ × sample seed);
+  - target count 4 and horizon 1,795 control steps;
+  - metric: the peak number of stacked boxes.
+
+### Compute ratio: 0.56
+- **Definition.** The compute ratio compares wall-clock time per decision (per `agent.step` call): `final_H` divided by the official planner (`agent.py`'s `GoalPlanningAgent`, the README's row 2). This is the time `evaluate.py` itself logs as `agent_s`.
+- **Measurement.** Both agents ran through the same `evaluate.py`, back to back, with one worker each on the same otherwise idle A5000. They played the same 3 validation scenes (100035, 100038, 100057) with sample seed 0. Files are in `runs/official-val300-timing/`.
+
+  | Agent | Time per decision | Decisions timed | Planning time per episode | Boxes (3 scenes) |
+  |---|---|---|---|---|
+  | Original planner (README row 2) | 176.2 ms | 1,077 | 63 s | 3, 1, 2 |
+  | **`final_H`** | **98.6 ms** | 904 | 30 s | 4, 3, 4 |
+  | **Ratio** | **0.56** | | 0.47 | |
+
+- **Same model work, less time.**
+  - Each planning call does the same model work as the baseline: 16 candidate chunks from the policy (10 denoising steps each) and 16 world-model rollouts of 16 blocks. The only extra is one small inverse-dynamics pass over the imagined latents, so counted in model calls the ratio is about 1.0.
+  - It takes less time because the policy samples in bf16, and because the scripted hand moves (stage moves, escapes) skip the models entirely.
+  - The image processing runs on the CPU, at a few milliseconds per call.
+  - Box identification at `reset` costs about 0.4 s per episode, outside `agent_s`.
+  - Planning time per episode falls further (0.47×) because successful episodes end early.
+- **Cross-checks.**
+  - The earlier microbenchmark (`runs/dev/harness/time_step.py`: a fixed frame stream, median per call) gave 110 vs 241 ms, a ratio of 0.46.
+  - Under the benchmark's full load (32 workers on two GPUs), `final_H` averaged 1.43 s per decision. The original planner wasn't run under that load, so this number isn't used for the ratio.
+  - The whole benchmark took **3 h 58 min** for 900 episodes on two power-braked RTX A5000s.
+
+### How the run was made
+- **Command** (`runs/official-val300/launch.sh`): the README's row-2 command plus `--agent-source`, this machine's GPUs and workers, and an output folder:
+  ```bash
+  python -m assignment.training.planning.evaluate \
+    checkpoints/policy/df-smwm-c1-sigma04/policy.pt \
+    --world-model checkpoints/jepa/smwm-c3/model.pt \
+    --kind goal --goals dataset/goals/scripted-val300-every80/goals.npz \
+    --scenes 300 --target-count 4 --horizon 1795 --sample-seeds 0 2 3 \
+    --configs '{"candidates":16,"generate":16,"execute":1,"tau":0.25}' \
+    --agent-source assignment/planning/colab.ipynb \
+    --gpus 0,1 --workers 32 --out-dir runs/official-val300
+  ```
+- **`evaluate.py` changes.** These are the only repo change. They were committed right after the run, together with the results, so the reports carry `code: d9f9a7b…-dirty` (commit d9f9a7b plus this change).
+  1. `--agent-source PATH`: with `--kind goal`, the agent is built from the notebook code cell that defines `GoalPlanningAgent` (cell 7) instead of `agent.py`. Without the flag, nothing changes.
+  2. Each report records that source (path, sha256 of the cell, the class's settings), and its file name gets `.agent-colab`.
+  3. Each finished episode is also printed and appended to `<report>.episodes.jsonl`, for progress and crash safety. Jobs are submitted exactly as `pool.map` did, and results keep the same order.
+
+  Scenes, seeds, horizon, target count, the metric and the summary code are untouched.
+- **Checks before the run:**
+  - the world model is md5-identical to the one the dev runs used, and the policy weights are identical;
+  - the goals file covers all 300 scenes;
+  - a 3-scene smoke test through `evaluate.py` reproduced the dev episodes exactly.
+- **Files:**
+  - `runs/official-val300/`: the three reports, per-episode logs, `run.log` and `summary.txt`;
+  - `runs/official-val300-timing/`: the compute-ratio runs;
+  - `runs/dev/harness/official_summary.py`: computes every number in this section.
+
+---
+
 *Written 2026-11-28. The final planner is `final_H`: the `GoalPlanningAgent` class in cell 7 of `assignment/planning/colab.ipynb` (source copy: `runs/dev/cells/final_H.py`). Every number below comes from logged runs; the running log with all details is `notesForRunning.md`.*
 
 **Contents**
@@ -22,6 +124,7 @@ Appendix A lists every idea we tested; Appendix B is a glossary.
 
 ## 1. Bottom line
 
+- **Official benchmark (30 Nov; top of this document): 3.09 boxes per episode over 300 scenes × seeds 0, 2 and 3, against 1.41 for the original planner and 1.27 for the policy alone** (+1.69, 95% CI +1.58 … +1.79). The bullets below are the development results of 28 Nov.
 - **`final_H` stacks 3.18 boxes per episode on average, against 1.32 for the planner we started from** (250 paired validation episodes, +1.86 ± 0.08). It stacks all four boxes in **52%** of episodes; the original planner did so in **1%**.
 - On 100 episodes from scenes not used since round 1 (val idx 0–99), it stacks **3.13 vs 1.46** (+1.67 ± 0.15, 95% CI +1.38 … +1.96; all four boxes 54% vs 2%).
 - **It is training-free.** Only cell 7 changed. The agent uses only what the notebook gives it: the camera frames, the subgoal images, and fixed constants of this environment (camera geometry, box colours). The world model and policy are used frozen, as downloaded. Each step takes about 110 ms, against about 241 ms for the original planner.
@@ -48,7 +151,7 @@ At every call it:
 - **Planning track:** the world model, the policy and the subgoal files stay frozen. Only `GoalPlanningAgent` (cell 7) may change, and cell 8's run loop and arguments stay fixed. The agent may use only the frames and subgoal images it receives, never the simulator's state.
 - **Our own decisions:**
   - Training-free, from round 3 on.
-  - No full benchmark run (300 scenes × 3 seeds); we used paired comparisons on the validation scenes instead.
+  - No full benchmark run during development (300 scenes × 3 seeds); we used paired comparisons on the validation scenes instead. The official benchmark was run once, at the end (30 Nov; top of this document).
   - Every result logged in `notesForRunning.md`.
   - An idea enters cell 7 only if it wins on fresh paired episodes.
 
@@ -336,7 +439,7 @@ We costed the training options and decided against them; see Section 8.
 ### Size, cost and safeguards
 - **Code.** Cell 7 grew from 77 lines to 797: 51 original lines kept, 746 new or changed, 711 lines of actual code. The class also carries switches for ideas that were tested and not adopted (stall release, path cost, warm start, MC dropout, grip squeeze, candidate count). They are off by default and documented in the docstring.
 - **Compute.**
-  - About 110 ms per step on an idle A5000, against about 241 ms for the original planner, thanks to bf16 sampling.
+  - About 110 ms per step on an idle A5000, against about 241 ms for the original planner, thanks to bf16 sampling. Measured closed loop through `evaluate.py`: 98.6 vs 176.2 ms per decision, a compute ratio of 0.56 (top of this document).
   - Box identification adds 0.42 s once per episode, at reset.
   - The few calls that plan a move take 5.7 ms extra.
   - The notebook runs end to end in about 2 minutes.
@@ -393,7 +496,7 @@ On val idx 0–99, seed 0 (scenes not used since round 1, and never by `final_H`
   | **Pooled** | **350** | **3.16** (scene-bootstrap 95% CI 3.05 … 3.27) |
 
 - **Its gains are far outside the noise.** +1.67 ± 0.15 over the original planner and +1.02 ± 0.10 over `final_F` are each about 10 standard errors from zero. The ≥ 100-fresh-episode rule existed for effects of 0.1–0.2 boxes, not for one of this size.
-- **More episodes would only narrow the interval on the mean,** from ±0.11 now to about ±0.07 at 900 episodes. 900 episodes is the official benchmark's format (300 scenes × seeds 0, 2 and 3), about 11 h on this machine.
+- **More episodes would only narrow the interval on the mean,** from ±0.11 now to about ±0.07 at 900 episodes. 900 episodes is the official benchmark's format (300 scenes × seeds 0, 2 and 3). *Update, 30 Nov: that run took 3 h 58 min (not the 11 h once estimated here) and gave 3.09, 95% CI 3.01 … 3.18; 3.06 on the fresh seeds 2 and 3 (top of this document).*
 
 ### The notebook's demo scene (100038)
 - With the notebook's default seed: `final_H` stacks **3** boxes. `final_F` and the original planner stack 1; the policy alone stacks 3.
@@ -409,6 +512,7 @@ On val idx 0–99, seed 0 (scenes not used since round 1, and never by `final_H`
 | Policy alone (official benchmark) | 1.27 | 1.1% | README |
 | Original planner (official benchmark) | 1.41 | 2.4% | README |
 | **`final_H` (ours, local paired sets)** | **3.13–3.18** | **52–54%** | this document |
+| **`final_H` (ours, official benchmark: 300 scenes × seeds 0, 2, 3)** | **3.09** | **48.9%** | top of this document |
 | Privileged teacher that generated the training data (sees the exact state) | 3.16 | 50.5% | authors' evaluation file on Hugging Face (200 val episodes) |
 | Scripted expert behind the subgoal images (exact state, scripted motions) | 3.98 | 98% (293 of 300 scenes) | `goals.npz` |
 
@@ -452,7 +556,7 @@ On val idx 0–99, seed 0 (scenes not used since round 1, and never by `final_H`
 - **It does not fix the policy's own failure modes:** releases aimed at a fixed point, tall-box slips, and rotated boxes the hand can't grasp.
 - **It is a large cell** (797 lines), including switches for tested ideas that are off by default.
 - **It follows the reference's box order** (short boxes first). That order is good on average but not necessarily best for every scene.
-- **Not run on the official 900-episode benchmark** (by our rules). Our estimates come from 100–300 paired validation episodes per comparison.
+- **Developed on two sample seeds.** Our development estimates came from 100–300 paired validation episodes per comparison, all with sample seeds 0 and 1. On the official benchmark's fresh seeds 2 and 3 it scores 3.06, against 3.17 on seed 0, so the development estimates ran about 0.1 high (top of this document).
 
 ### Of staying training-free
 **Pros:** within the track's rules; no extra artifacts; fast to iterate (a confirmed result in hours, not days); every mechanism is inspectable; no learned component that could overfit the validation scenes.
@@ -502,7 +606,7 @@ The realistic path beyond `final_H` is learned: a policy or perception model tha
   - It affects speed only, not results. Every run in this project was slower than it needed to be.
   - The cause is probably system-level (power supply, cabling or BIOS) and is worth having whoever manages the machine check.
 - **Reproducibility.** Local runs are deterministic on an otherwise idle GPU. Per-episode results differ from the authors' (rendering differs slightly), but the distributions match. Compare planners only on paired local runs.
-- **The official benchmark** (300 scenes × 3 seeds) was not run, by our rules. `assignment/training/planning/evaluate.py` uses `agent.py`'s planner, not cell 7. To benchmark `final_H`, run the dev harness with `--source notebook` over the 300 scenes and seeds 0, 2 and 3. That's roughly 11 h on this machine at its current speed.
+- **The official benchmark** (300 scenes × 3 seeds) was run on 30 Nov: 3.09 mean boxes in 3 h 58 min (top of this document). `evaluate.py` builds `agent.py`'s planner by default. The run used a new flag, `--agent-source assignment/planning/colab.ipynb`, so that it builds cell 7's `final_H` instead.
 - **The held-out evaluation.** The course will score held-out scenes under compute limits still to be announced. `final_H` costs less per step than the original planner. Its main risk is any change to the camera setup or scene layout (Section 9).
 - **Files:**
 

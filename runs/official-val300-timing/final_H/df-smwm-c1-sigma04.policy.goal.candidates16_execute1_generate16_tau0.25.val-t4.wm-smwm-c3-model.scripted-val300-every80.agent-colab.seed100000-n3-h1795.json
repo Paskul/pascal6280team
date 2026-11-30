@@ -1,0 +1,146 @@
+{
+ "code": "d9f9a7b6d83ee2886bf943cf8a3a2dfa5ba9ffec-dirty",
+ "kind": "goal",
+ "policy": "checkpoints/policy/df-smwm-c1-sigma04/policy.pt",
+ "world_model": "checkpoints/jepa/smwm-c3/model.pt",
+ "config": {
+  "candidates": 16,
+  "generate": 16,
+  "execute": 1,
+  "tau": 0.25
+ },
+ "split": "val",
+ "goals": "dataset/goals/scripted-val300-every80/goals.npz",
+ "sample_seed": 0,
+ "seeds": [
+  100035,
+  100057
+ ],
+ "task": {
+  "target_count": 4,
+  "horizon": 1795,
+  "terminate_on_ground": false
+ },
+ "summary": {
+  "episodes": 3,
+  "success": 0.6666666666666666,
+  "reached": {
+   "placed>=1": 1.0,
+   "placed>=2": 1.0,
+   "placed>=3": 1.0,
+   "placed>=4": 0.6666666666666666
+  },
+  "max_placed_hist": {
+   "3": 1,
+   "4": 2
+  },
+  "grasped": 1.0,
+  "lifted": 1.0,
+  "mean_steps_success": 1360.5,
+  "ground_fall_episodes": 0.0,
+  "mean_max_placed": 3.6666666666666665
+ },
+ "wall_s": 136.4,
+ "episodes": [
+  {
+   "scene_seed": 100035,
+   "success": true,
+   "steps": 1324,
+   "max_placed": 4,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 4,
+   "first_placement_step": 251,
+   "ground_falls": 0,
+   "grasp_steps": 879,
+   "lifted_steps": 690,
+   "stage_steps": [
+    251,
+    594,
+    917,
+    1298
+   ],
+   "agent_s": 26.1,
+   "seconds": 39.2
+  },
+  {
+   "scene_seed": 100038,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 9,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 296,
+   "ground_falls": 0,
+   "grasp_steps": 897,
+   "lifted_steps": 708,
+   "stage_steps": [
+    296,
+    640,
+    1009
+   ],
+   "agent_s": 35.6,
+   "seconds": 51.5
+  },
+  {
+   "scene_seed": 100057,
+   "success": true,
+   "steps": 1397,
+   "max_placed": 4,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 4,
+   "first_placement_step": 312,
+   "ground_falls": 0,
+   "grasp_steps": 913,
+   "lifted_steps": 700,
+   "stage_steps": [
+    312,
+    646,
+    965,
+    1388
+   ],
+   "agent_s": 27.4,
+   "seconds": 40.5
+  }
+ ],
+ "agent_source": {
+  "path": "assignment/planning/colab.ipynb",
+  "sha256": "81a869dddcbfaadf1b1f931758d519069a633012582e6c17bf0362ad1cd5cc2b",
+  "defaults": {
+   "device": "cuda",
+   "candidates": 16,
+   "tau": 0.25,
+   "switch_tau": 0.5,
+   "stall_rho": null,
+   "stall_k": 24,
+   "path_cost": false,
+   "warm_start": false,
+   "guard": 0.0,
+   "n_candidates": null,
+   "bf16_sampling": true,
+   "mc_dropout": 0,
+   "stage_jump": true,
+   "escape": "home",
+   "escape_d": 500,
+   "escape_max": 3,
+   "inv_penalty": 1.0,
+   "coherence": 1.0,
+   "coh_k": 4,
+   "squeeze": 0.0,
+   "sq_blocks": 2,
+   "sq_release": -0.15,
+   "sq_gate": 0.0,
+   "sq_win": 60,
+   "stage_move": true,
+   "sm_hover": 0.22,
+   "sm_off": [
+    -0.034,
+    0.006
+   ],
+   "sm_up": 0.04,
+   "sm_v": 0.8
+  }
+ }
+}
