@@ -1,0 +1,345 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[letterpaper,margin=0.75in,columnsep=0.25in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\DisableLigatures[-]{encoding=T1,family=tt*}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=1.2em}
+\setlength{\parskip}{0.2em}
+
+\input{generated/numbers.tex}
+\newcommand{\fH}{\texttt{final\_H}}
+\newcommand{\fF}{\texttt{final\_F}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\pmse}[2]{$#1 \pm #2$}
+\newcommand{\repo}{\url{https://github.com/Paskul/pascal6280team}}
+
+\title{\textbf{Put the Policy Where It Works:\\ A Training-Free Planner for Four-Box Stacking with a Frozen Latent World Model}\\[0.3em]
+\large CIS 6280 Final Project --- Planning Track}
+% TODO before submitting: team member names
+\author{Team member names}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The baseline planner samples 16 action chunks from a frozen diffusion policy, imagines each with a frozen JEPA-style world model, and executes the one whose imagined final latent is closest to a subgoal image. It stacks 1.41 boxes per episode on the official benchmark, only 0.14 more than the policy alone. We show that the bottleneck is not the ranking: the world model's latent barely encodes the boxes, and a simulator oracle that perfectly ranks the planner's own 16 candidates gains only $+0.04$ boxes. Our planner, \fH{}, keeps the frozen models and the sample--imagine--select loop, adds two guard terms to the ranking (inverse-dynamics consistency and plan coherence), and uses the camera images to put the memoryless policy into states it handles well: a forward-only subgoal-stage jump, a stall escape to the start pose, and, most importantly, a scripted \emph{stage move} that chooses the next box and places the hand above it. On the official benchmark (300 validation scenes $\times$ sample seeds 0, 2, 3; unmodified scenes, seeds, horizon, target count and metric), \fH{} stacks \textbf{\OursMean{} boxes per episode} (95\% CI 3.01--3.18), against 1.41 for the baseline planner and 1.27 for the policy alone, and stacks all four boxes in \OursGeD\% of episodes (baseline 2.4\%). Its mean \code{agent_s} per episode is \RatioEpisode$\times$ the baseline planner's. Code: \repo.
+\end{abstract}
+
+% ======================================================================
+\section{Problem and hypothesis}
+\label{sec:problem}
+
+\paragraph{Task.} A simulated five-finger hand with 22 finger joints and a translating wrist (no wrist rotation) must stack four boxes in a green goal zone: two short boxes (5.5\,cm) and two tall boxes (8.5\,cm) of varying width and mass. Every 5 control steps the agent receives one RGB frame made of two fixed camera views (front and side, $128\times128$ each) and returns 5 actions of 25 numbers (3 wrist translations, 22 finger targets). An episode lasts 1{,}795 control steps ($\approx$359 agent calls). The score is the peak number of boxes stacked in the zone; \emph{mean boxes} averages it over episodes.
+
+\paragraph{Frozen components (planning track).} (i) A world model that encodes a frame into a 192-D latent $z$ and predicts latents under action sequences; it also has an inverse-dynamics head. (ii) A Diffusion Forcing policy~\cite{chen2024diffusionforcing} that proposes 16 action blocks (8\,s) from the current frame. (iii) Subgoal images: frames of a scripted reference run of the same scene, one every 80 control steps (18--22 per scene).
+
+\paragraph{Baseline.} At each call the baseline encodes the frame, advances the subgoal index $m$ once $\|z-g_m\|^2<\tau\,\|g_m-g_{m-1}\|^2$ ($\tau=0.25$), samples $K=16$ chunks, rolls each out in the world model and executes the first block of $\arg\min_n \|\hat z^{(n)}_{\text{final}}-g_m\|^2$. This is the policy-proposal/world-model-ranking pattern of~\cite{bar2025nwm,zhou2025dinowm}.
+
+\paragraph{Initial hypothesis (rejected).} We started from the standard view that better model-predictive control (better subgoal tracking, better scoring, more or better candidates, CEM/MPPI-style refinement~\cite{hafner2019planet,williams2017mppi,pinneri2020icem}) would raise the score.
+
+\paragraph{Hypothesis we ended up testing.} Diagnosis with privileged logs (used offline only; Section~\ref{sec:disclosure}) showed that: (a) the latent is nearly \emph{box-blind}: swapping two box colours in a subgoal image moves its latent by 0.2\% of a subgoal gap, and erasing the held box by 0.6\%; (b) a simulator oracle that executes each of the planner's 16 candidates and keeps the truly best one gains only \pmse{+0.04}{0.21} boxes (24 paired episodes), so \emph{selection among the policy's proposals has almost no headroom}; (c) grasps are decided by where the hand starts its approach relative to the box (88--95\% success when well aligned vs 12--25\% in the worst quartile), which the latent cannot see (correlation 0.08). Our hypothesis is therefore:
+\begin{quote}\itshape
+A frozen, memoryless imitation policy is limited by the states it is put in, not by which of its proposals is chosen. A planner gains most by using image evidence to place the policy in states that resemble the starts of its demonstrations, and by using the world model only as a guard against implausible or inconsistent plans.
+\end{quote}
+
+% ======================================================================
+\section{Method}
+\label{sec:method}
+
+\fH{} is a subclass of the course's \code{LatentPolicyAgent} that keeps the baseline loop and adds seven changes, each a constructor keyword whose baseline value turns it off (Table~\ref{tab:changes}). The source is cell 7 of \code{assignment/planning/colab.ipynb} (sha256 \texttt{\AgentSha}\ldots, identical to \code{runs/dev/cells/final_H.py}).
+
+\subsection{Perception from the two fixed cameras}
+\label{sec:perception}
+All image processing is hand-written (no learned components) and runs on the CPU in a few ms.
+\begin{itemize}
+\item \textbf{Colour blobs and tower height.} HSV thresholds segment the green goal zone, the box colours and the white hand. The \emph{stack count} is the tower height above the green zone in both views, converted to a count using the two box heights; it is debounced (up after 2 calls, down after 20). The same measurement on each subgoal image gives that subgoal's reference \emph{stage}.
+\item \textbf{3D triangulation.} With the fixed camera poses from \code{cube_pick/sharpa.py} and a field of view of $58^\circ$ (the code states $44^\circ$; $58^\circ$ projects true box centres to within 0.8\,px), each box blob in the front view is paired with its blob in the side view and triangulated as the midpoint of the closest points of the two viewing rays. The hand mask is triangulated the same way ($\approx$1\,cm error).
+\item \textbf{Box identity and reference order.} At \code{reset}, each box is identified by its colour and its triangulated start position (the four boxes start on a fixed $2\times2$ grid of slots). The reference's pickup order is read from the subgoal images as the order in which the start positions empty (208/208 boxes correct on 52 checked episodes). The reference stacks the short boxes first.
+\item \textbf{Hold cue.} A box is \emph{held} when a box blob rises with the hand above the table.
+\end{itemize}
+
+\subsection{Subgoal tracking}
+\begin{itemize}
+\item \textbf{Switching threshold $\tau=0.5$} (baseline 0.25). With 0.25 the index froze on already-finished subgoals: in every traced stall the agent's closest approach was 1.4--2.6$\times$ the threshold.
+\item \textbf{Forward-only stage jump.} If the live stack count exceeds the active subgoal's stage, jump to the first approach subgoal of the matching stage. Never jump backwards: even an \emph{oracle} stage-consistent index that also moved backwards scored \pmse{-0.35}{0.15}.
+\end{itemize}
+
+\subsection{Scripted moves (disclosed scripted controllers)}
+Scripted blocks are issued instead of a planned block; fingers hold their last command, and the wrist position is tracked by dead reckoning (1.5\,cm per wrist command unit per control step). No model is called during scripted blocks.
+\begin{itemize}
+\item \textbf{Stage move} (Fig.~\ref{fig:overview}). Pending at the start of the episode and after every image-counted placement. Choose the first box in the reference's pickup order that is still at its start position. Move the wrist up 4\,cm (after a placement), across at that height, then down, so that the hand centroid ends 22\,cm above the box at a fixed grasp offset of $(-3.4,+0.6)$\,cm (measured once from the policy's own successful grasps in development logs). Speed 0.8 command units. Then hand control back to the planner. If the chosen box is not the reference's box for this stage (because that box is gone), point the subgoal index at the chosen box's pickup subgoals until a hold is seen, then at the stage's carry subgoals.
+\item \textbf{Stall escape.} If the stack count has not increased for 500 control steps and no box is held: lift the wrist 4.5\,cm as a probe; if a box rose with the hand, abort; otherwise return the wrist to its start pose (up, across, down) and restart tracking at the first subgoal of the current stage. At most 3 per episode.
+\item \textbf{Fallback.} If the first frame shows no plausible boxes or the hand cannot be triangulated, no stage moves are made.
+\end{itemize}
+
+\subsection{Candidate generation and scoring}
+When no scripted block is pending, \fH{} samples $K=16$ chunks of 16 blocks from the policy (10 denoising steps, bf16 autocast) and imagines each with the world model, as the baseline does. With task cost $c_n=\|\hat z^{(n)}_{\text{final}}-g_m\|^2$ it executes the first block of
+\begin{equation}
+n^\star=\arg\min_n\; c_n + \lambda_{\text{inv}}\,\sigma(c)\,\tilde P_n + \lambda_{\text{coh}}\,\sigma(c)\,\tilde Q_n,
+\end{equation}
+where $\sigma(c)$ is the standard deviation of the 16 costs and $\tilde\cdot$ denotes z-scoring across candidates. $\lambda_{\text{inv}}=\lambda_{\text{coh}}=1$.
+\begin{itemize}
+\item \textbf{Inverse-dynamics consistency} $P_n$: the world model's inverse-dynamics head reads an action back from each consecutive pair of the candidate's imagined latents; $P_n$ is the mean squared mismatch with the candidate's own commanded blocks. It penalises imagined futures the model cannot explain with their actions, i.e.\ exploited predictions.
+\item \textbf{Plan coherence} $Q_n$: mean squared difference between the candidate's first 4 blocks and the blocks the previously chosen chunk had lined up next (backward coherence in the spirit of bidirectional decoding~\cite{liu2025bid}). It stops the planner from switching plans on world-model noise. It is reset after scripted blocks.
+\end{itemize}
+These two terms add one small inverse-dynamics pass per call; model work per decision is otherwise identical to the baseline's.
+
+\begin{figure}[t]
+\centering
+\fbox{\begin{minipage}{0.95\columnwidth}\footnotesize
+\textbf{Per call (every 5 control steps):}\\[0.2em]
+1.\ encode frame $\to z$; update subgoal index ($\tau{=}0.5$, forward stage jump)\\
+2.\ if a stage move is pending (start, or a new box counted on the tower): choose the next fresh box in the reference's order $\to$ scripted wrist path to 22\,cm above it\\
+3.\ else if stalled 500 steps with an empty hand: probe, then scripted return to the start pose\\
+4.\ else: sample 16 chunks (bf16) $\to$ imagine $\to$ score = goal distance + inverse-dynamics + coherence $\to$ execute first block
+\end{minipage}}
+\caption{Control flow of \fH{}. Steps 2--3 are scripted controllers driven by image measurements; step 4 is the baseline loop with two guard terms.}
+\label{fig:overview}
+\end{figure}
+
+\subsection{Disclosure: privileged state, scripted controllers, extra data}
+\label{sec:disclosure}
+\begin{itemize}
+\item \textbf{At test time} the agent uses only what \code{evaluate.py} passes it: the frames, the subgoal images, and the episode seed, which seeds the sampling noise exactly as in the baseline. It never reads simulator state, never runs a simulator, never rebuilds the scene from the seed, and has no per-scene code.
+\item \textbf{Fixed constants of the environment} are hard-coded: the camera poses (from the repo's \code{sharpa.py}) with the 58$^\circ$ field of view, HSV colour thresholds, the two box heights, the $2\times2$ start grid, the wrist's 1.5\,cm per command unit, the 22\,cm hover height and the $(-3.4,+0.6)$\,cm grasp offset.
+\item \textbf{Privileged state was used offline}, during development only: simulator poses, contacts and the repo's event labels were logged by our dev harness to diagnose failures, to calibrate the field of view and the grasp offset, to validate the image measurements against ground truth, and in two diagnostic \emph{oracle} arms (simulator ranking of candidates; oracle stage index) that were never candidates for submission.
+\item \textbf{Scripted controllers:} the stage move and the stall escape/probe (Section~2.3).
+\item \textbf{No training, no extra data, no new weights.} The world model, policy and \code{goals.npz} are used exactly as downloaded (md5-checked).
+\item \textbf{Evaluation code.} The only change to \code{evaluate.py} is a flag \code{--agent-source} that builds \code{GoalPlanningAgent} from notebook cell 7 instead of \code{agent.py}, records the cell's sha256 and settings in each report, and appends each finished episode to a \code{.episodes.jsonl} log. Scenes, seeds, horizon, target count, metric and summary code are untouched. Because this flag was committed right after the run, the reports record \code{code: d9f9a7b...-dirty}; the committed version is \code{fe0b867}.
+\end{itemize}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{The seven changes, the failure each fixes, and its paired effect when it was added to the cell of the time, on fresh episodes (mean $\Delta$ boxes $\pm$ SE, $n$ episodes). R = development round.}
+\label{tab:changes}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.75cm}r@{}}
+\toprule
+Change (round) & Fixes & $\Delta$ ($n$) \\
+\midrule
+$\tau=0.5$ (R1) & subgoal index freezes & \pmse{+0.06}{0.15} (68) \\
+bf16 sampling (R1) & speed: 2.3$\times$ faster per call & $\approx 0$ \\
+Stage jump (R2--3) & index stuck behind a done placement & \pmse{+0.07}{0.04} (200) \\
+Stall escape (R3) & idle, stuck episodes & \pmse{+0.10}{0.04} (200) \\
+Inverse-dyn.\ penalty (R6) & exploited predictions; finger flip-flops & \pmse{+0.24}{0.09} (268) \\
+Coherence (R6) & plan switching on noise & \pmse{+0.24}{0.09} (200) \\
+\textbf{Stage move} (R8) & box choice; grasp alignment & \textbf{\pmse{+1.02}{0.10}} (200) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ======================================================================
+\section{Official results}
+\label{sec:official}
+
+We ran the course's \code{evaluate.py} with the training README's Stage~5 command (\code{--scenes 300 --sample-seeds 0 2 3}, target count 4, horizon 1795, the baseline's \code{--configs}) plus \code{--agent-source}; the full command is in Appendix~\ref{app:repro}. Table~\ref{tab:official} and Fig.~\ref{fig:official} compare \fH{} with both baselines. Baseline rows are the README's numbers; recomputed from the authors' per-episode reports they match to the last digit.
+
+\begin{table*}[t]
+\centering\small
+\caption{Official benchmark: 300 validation scenes $\times$ sample seeds 0, 2, 3 (900 episodes). $\geq k$: share of episodes whose goal-zone stack reaches at least $k$ boxes. Compute ratio: mean \code{agent_s} per episode relative to the baseline planner, same GPU (Section~\ref{sec:compute}).}
+\label{tab:official}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Agent & $\geq$1 & $\geq$2 & $\geq$3 & 4 & Grasp & \textbf{Mean boxes} & Compute ratio \\
+\midrule
+Policy alone (official) & 81.4\% & 35.7\% & 8.6\% & 1.1\% & 99.4\% & 1.27 & --- \\
+Baseline planner, $K{=}16$, $\tau{=}0.25$ (official) & 85.2\% & 41.4\% & 11.8\% & 2.4\% & 99.1\% & 1.41 & 1.00 \\
+\textbf{\fH{} (ours)} & \textbf{\OursGeA\%} & \textbf{\OursGeB\%} & \textbf{\OursGeC\%} & \textbf{\OursGeD\%} & \textbf{100.0\%} & \textbf{\OursMean} & \textbf{\RatioEpisode} \\
+\midrule
+\multicolumn{8}{@{}p{0.93\textwidth}@{}}{\fH{} by sample seed: seed 0: \OursSeedA{} \quad seed 2: \OursSeedB{} \quad seed 3: \OursSeedC{} \qquad (baseline planner: 1.44 / 1.41 / 1.37; policy alone: 1.21 / 1.28 / 1.31)} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/official_distribution.pdf}
+\caption{Distribution of the peak stack height over the 900 official episodes. Numbers in bars are percentages; right: mean boxes.}
+\label{fig:official}
+\end{figure}
+
+\paragraph{Precision and pairing.} Over all 900 episodes the mean is \OursMeanFine{} (SE 0.035; scene-bootstrap 95\% CI 3.01--3.18). Paired by scene and seed with the authors' per-episode baseline reports, \fH{} gains \pmse{+1.69}{0.05} boxes over the baseline planner (95\% CI $+1.58$ to $+1.79$; wins/ties/losses 720/113/67) and \pmse{+1.83}{0.05} over the policy alone (CI $+1.72$ to $+1.93$). The same bootstrap reproduces the README's planning gain of $+0.14$ (0.06--0.22).
+
+\paragraph{Fresh seeds.} Development used sample seeds 0 and 1 only. On seeds 2 and 3 (600 episodes never used in development) \fH{} scores 3.06 (CI 2.96--3.15), against 3.17 on seed 0. Our development estimate (3.16, CI 3.05--3.27 over 350 episodes) was therefore $\approx$0.1 optimistic, within the baselines' own seed-to-seed spread.
+
+\paragraph{Same agent as developed.} 250 seed-0 episodes had also been run in our dev harness; the official run reproduces all of them exactly (box count, placement steps, episode length).
+
+\subsection{Config and compute ratio}
+\label{sec:compute}
+\textbf{Config.} The baseline's \code{--configs}: \code{candidates=16}, \code{generate=16}, \code{execute=1}, \code{tau=0.25}. Class defaults: \code{switch_tau=0.5}, \code{bf16_sampling=True}, \code{stage_jump=True}, \code{escape="home"} (\code{escape_d=500}, \code{escape_max=3}), \code{inv_penalty=1.0}, \code{coherence=1.0} (\code{coh_k=4}), \code{stage_move=True} (\code{sm_hover=0.22}, \code{sm_off=(-0.034,0.006)}, \code{sm_up=0.04}, \code{sm_v=0.8}); all other switches off. Every report stores these under \code{agent_source.defaults}.
+
+\textbf{Compute.} The rubric's measure is mean \code{agent_s} per episode, on the same GPU, relative to the baseline planner. Both agents ran through the same \code{evaluate.py}, back to back, one worker each, on the same otherwise idle RTX A5000, on the same 3 validation scenes (100035, 100038, 100057; seed 0): baseline \BaseAgentSEp\,s vs \fH{} \OursAgentSEp\,s per episode, a ratio of \textbf{\RatioEpisode} (per decision: \BaseMsCall{} vs \OursMsCall{} ms, ratio \RatioCall). \fH{} is cheaper because the policy samples in bf16, scripted blocks call no model, and successful episodes end early. Box identification at \code{reset} ($\approx$0.4\,s per episode) is outside \code{agent_s}. Caveats: the timing uses 3 episodes; the \code{agent_s} values inside the 900-episode reports (mean \OursAgentSLoaded\,s) were measured with 32 workers sharing two GPUs and are not comparable to the baseline. The full run took 3\,h\,58\,min on two power-throttled A5000s.
+
+% ======================================================================
+\section{Experiment A: ablation of each change}
+\label{sec:expA}
+
+Every change was tested in a \emph{paired} design: the new arm and its control run on the same scenes and sample seeds, and we report mean $\Delta$ boxes $\pm$ SE. A paired per-episode difference has SD $\approx$1.25 boxes, so 32 episodes resolve only $\approx$0.4 boxes. Our promotion rule was a screen on 32--50 episodes followed by confirmation on $\geq$100 \emph{fresh} paired episodes that played no part in choosing the idea; only the fresh numbers are reported in Table~\ref{tab:changes} and Fig.~\ref{fig:ablation}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/ablation_forest.pdf}
+\caption{Experiment A. Red: paired effect of each change when added to the previous cell, on fresh episodes ($\pm$1.96 SE). Grey: removing the world-model planning from \fH{} ($K{=}1$: execute the policy's own sample; scripted moves kept).}
+\label{fig:ablation}
+\end{figure}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Cumulative build-up on matched episodes. Top: 300 paired episodes (val idx 100--299, seeds 0 and 1; policy alone on idx 100--199). Bottom: the 250 episodes on which the original planner, \fF{} and \fH{} all ran.}
+\label{tab:ladder}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Planner & Mean & $\geq$2 & $\geq$3 & 4 & $\Delta$ vs orig. \\
+\midrule
+Policy alone & 0.97 & & & & \\
+Original planner & 1.34 & .38 & .09 & .02 & --- \\
++ jump, escape, $\tau$, bf16 (\texttt{C}) & 1.64 & .54 & .16 & .03 & \pmse{+0.30}{0.07} \\
++ inverse-dyn.\ penalty (\texttt{E}) & 1.88 & .63 & .27 & .07 & \pmse{+0.54}{0.08} \\
++ coherence (\fF) & 2.14 & .70 & .37 & .12 & \pmse{+0.80}{0.08} \\
+\midrule
+Original planner & 1.32 & .39 & .08 & .01 & --- \\
+\fF & 2.15 & .71 & .36 & .13 & \\
++ stage move (\fH) & \textbf{3.18} & .93 & .73 & .52 & \pmse{+1.86}{0.08} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Findings.}
+\begin{itemize}
+\item \textbf{The stage move carries most of the gain}: \pmse{+1.02}{0.10} over \fF{} on 200 fresh episodes (95\% CI $+0.81$ to $+1.22$). Its mechanism is measurable: grasp success on fresh boxes rises from 0.70--0.85 to 0.96--0.97; attempts on rotated boxes fall from $\approx$1.0 to 0.27 per episode; transit slips nearly vanish. From the hover the policy simply descends and closes (median 1--3.5\,mm of lateral motion), so the hover fixes the grasp point that the latent could not see.
+\item \textbf{The two guard terms each add $\approx$0.24 boxes.} The inverse-dynamics penalty cut finger sign flips before failed grasps from 5.6--6.0 to 4.3; coherence trims a further $\approx$8\% and works through the wrist, giving a consistent approach path. Their weights are at an optimum: inverse-dynamics 0.5 gives $-0.006$, 2.0 gives $+0.19$; coherence 0.5 gives $+0.045$, 2.0 gives $-0.03$.
+\item \textbf{The state-resetting changes are small but real}: stage jump \pmse{+0.070}{0.040} and escape \pmse{+0.095}{0.035}, each pooled over 200 episodes. Raising the hand instead of sending it home gains nothing ($+0.00$), so it is the demonstrations' start pose that helps.
+\item \textbf{$\tau=0.5$ and bf16 are neutral in boxes.} $\tau=0.5$ removes the index freeze (the index ends 55\% of the way through the subgoals instead of 36\%), which the stage jump and stage move rely on; bf16 halves the time per call.
+\item \textbf{Planning still matters inside \fH.} Removing world-model ranking ($K=1$) while keeping all scripted moves costs \pmse{\NoPlanDelta}{\NoPlanSE} boxes ($n=\NoPlanN$).
+\end{itemize}
+
+\paragraph{Limitation of this ablation.} Effects are measured when each change was \emph{added} to the cell of the time, not by removing it from \fH{} (leave-one-out), except for planning itself. Because the stage move changes which states the other mechanisms act in, their marginal effects inside \fH{} may differ from Table~\ref{tab:changes}. Every switch is a constructor keyword, so leave-one-out arms can be run through \code{evaluate.py --configs} (Appendix~\ref{app:repro}).
+
+% ======================================================================
+\section{Experiment B: score vs.\ compute}
+\label{sec:expB}
+
+Planning compute per decision is set by the number of candidates $K$: each candidate costs one policy sample (10 denoising steps) and one 16-block world-model rollout. $K=1$ skips the world model entirely.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/score_vs_compute.pdf}
+\caption{Experiment B. (a) Mean boxes vs candidates per decision $K$, on matched episodes ($\pm$1 SE): the round-4 cell (\code{C}-type: $\tau{=}0.5$, bf16, stage jump, escape; \SweepN{} episodes, val idx 132--163, seed 0) and \fH{} ($K\in\{1,16\}$, \FHSweepN{} episodes, val idx 100--149, seed 0). The dashed line only connects the two measured \fH{} points. (b) Official benchmark: mean boxes vs measured compute ratio (mean \code{agent_s} per episode relative to the baseline planner, same idle GPU); shaded: beyond the 3$\times$ limit.}
+\label{fig:compute}
+\end{figure*}
+
+\paragraph{Results (Fig.~\ref{fig:compute}).} (a) On the round-4 cell, mean boxes rise from \SweepKA{} ($K=1$) to \SweepKB{} ($K=4$) and \SweepKC{} ($K=8$), then level off (\SweepKD{} at $K=16$; $K=8$ vs 16: $+0.03$, $K=4$ vs 16: \pmse{-0.31}{0.21}). For \fH{}, $K=1$ gives \FHKOne{} and $K=16$ gives \FHKSixteen. (b) Spending more compute in other ways did not help: 64 candidates ($-0.25$, round 1), 64 or 128 candidates at the opening only ($-0.25$ / $+0.16$, screens), 20 instead of 10 denoising steps ($0.00$, 50 episodes), and noise-space CEM ($-0.50$), which costs several times more per decision. Executing 2 blocks per replan to halve compute cost $-0.53$ (32 episodes). On the official benchmark \fH{} sits at \RatioEpisode$\times$ the baseline's compute and 2.2$\times$ its score: the gain comes from \emph{where} the policy acts, not from more search.
+
+\paragraph{Interpretation.} The curve saturates at $K\approx8$, consistent with the oracle result that perfect selection among 16 candidates adds only $+0.04$: once the candidate set contains the policy's typical good proposal, more samples ranked by a box-blind latent cannot help, and stronger optimisation against the latent (CEM, more candidates) lets its errors choose. We kept $K=16$ to match the baseline's model work per decision.
+
+\paragraph{Limitation.} The points in (a) come from development runs on 32--50 matched episodes, and the $K$ sweep was run on an earlier cell; only $K\in\{1,16\}$ was measured on \fH{}. Dev-harness timings were taken on shared GPUs, so we plot $K$ (proportional to model work) rather than wall-clock time in (a).
+
+% ======================================================================
+\section{Analysis: failure cases and what did not work}
+\label{sec:analysis}
+
+\subsection{Where \fH{} still loses boxes}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/failures.pdf}
+\caption{(a) Releases onto an existing tower in 250 dev episodes of \fH{} (597 releases, 24\% fail): probability that the tower grows, by the held box's horizontal offset from the tower top when the hand starts to open (privileged logs, analysis only). (b) Official run, 900 episodes: share of episodes that have placed their $k$-th box by each control step.}
+\label{fig:failures}
+\end{figure*}
+
+\begin{itemize}
+\item \textbf{Failed releases at the tower are the main loss} (Fig.~\ref{fig:failures}a). The tower grows 95\% of the time when the box is within 1.5\,cm of the tower top as the hand opens, and 7\% at 3--5\,cm. The frozen policy aims releases at a fixed point near the zone centre rather than at the actual tower (regression slope $\approx$0.2, where 1 would mean it follows the tower), with or without planning. Towers whose top drifted $\geq$3\,cm grow only 50\% of the time.
+\item \textbf{Tall-box slips.} 46 of 143 failed releases had no opening command at all; they concentrate at the third placement (first tall box onto two short boxes).
+\item \textbf{Rotated boxes cannot be recovered.} The hand has no wrist rotation: grasp success is 0.82 on boxes within 5$^\circ$ of their start yaw and 0.23--0.33 on rotated ones, and only 1 of 140 dropped boxes lands upright and unrotated.
+\item \textbf{Failures are not a lack of time} (Fig.~\ref{fig:failures}b). Placements come in tight waves; in the \FailEpisodes{} official episodes that stop short of 4 boxes, a median of \FailIdleMedian{} control steps remain after their last placement.
+\end{itemize}
+
+\subsection{What did not work}
+We tested about 80 cell variants in $\approx$7{,}800 simulated episodes over nine rounds. Representative negative results (paired $\Delta$, episodes in parentheses):
+\begin{itemize}
+\item \textbf{Leaning harder on the world model's ranking hurts.} Noise-space CEM $-0.50$ (32), latent-pull proposals $-1.19$, reach cost $-0.78$ (32), pyramid sampling $-0.62$ (32), 2-frame context $-0.41$ (32), 8-block scoring horizon $-0.42$ (53), time-aligned path cost $-0.69$ (13), MC-dropout scoring~\cite{gal2016dropout} $-0.44$ (18), world-model disagreement penalty $-0.29$ (48). Each lets the model's prediction errors choose the action.
+\item \textbf{Lenient subgoal trackers} (pursuit, skip-ahead) $-1.00$ and $-0.80$: the latent is dominated by the hand, which passes through similar poses for every box, so ``retrying box 1'' looks like ``doing box 2''.
+\item \textbf{Overriding the carry or release.} Scripted carries to the tower $-0.53$, $-0.37$, $-0.12$; late centring before release $-0.02$; a dead-reckoned release gate $-0.04$; holding still while releasing $-0.42$. The policy carried corrected boxes back to its own aim point, and overrides disturbed the tower.
+\item \textbf{Correcting grasp alignment from images}: the images measure the size of a misalignment (rank correlation 0.80--0.86) but not its direction near the box, where the hand occludes it at 128\,px. Direct correction $-0.50$; gating the close $0.00$; abort and retry $-0.01$.
+\item \textbf{Calibrating the hover per start slot} from within-sample gradients: $-0.48\pm0.18$ (50 fresh): $\pm$2\,mm natural variation did not predict 3--10\,mm interventions.
+\item \textbf{Grip squeeze} (+35\,N once a hold is seen): $-0.10$, $-0.07$; the force--drop correlation in the logs was not causal.
+\item \textbf{The winner's curse.} Screens of $+0.44$ (inverse-dynamics penalty, first screen), $+0.36$ (terminal-window cost) and $+0.34$ (coherence reset) became $+0.06$, $-0.09$ and $-0.31$ on fresh episodes; nine screens on the same 50 episodes spread with SD 0.18. This is why only fresh paired confirmations entered the planner.
+\end{itemize}
+
+\subsection{Limits and risks}
+\fH{} depends on the fixed camera geometry, box colours, start grid and action scaling; if these changed, the stage move would switch itself off or misplace the hand, and performance would fall towards \fF{} ($\approx$2.1). Some constants were measured on validation scenes; the fresh-seed result (3.06) suggests mild optimism. For scale: the privileged teacher that generated the policy's training data averages 3.16 boxes from exact state, close to \fH{}'s 3.09 from two 128-px views; only the scripted expert behind the subgoals (3.98) is clearly higher. The remaining losses are the frozen policy's own release and grip behaviour, which training-free overrides could not change; we estimate the remaining training-free ideas at $+0.02$ to $+0.05$ boxes each, below what 200 paired episodes can detect.
+
+% ======================================================================
+\section{Conclusion}
+A planner that only re-ranks a frozen policy's proposals with a box-blind latent cannot do much better than the policy: perfect re-ranking adds $+0.04$ boxes. Using cheap image geometry to decide \emph{which} box to attempt and to start the policy from a demonstration-like hover above it, with the world model kept as a guard, raises the official score from 1.41 to \OursMean{} boxes at \RatioEpisode$\times$ the baseline's compute, without training or extra data.
+
+% ======================================================================
+\section*{AI-use statement}
+% TODO: check this against how each team member actually used AI tools.
+We used Claude Code (Anthropic; Claude Fable and Claude Opus models) throughout. (1) \emph{Literature and idea lists:} it compiled the idea lists \code{ideasToTest.md} and \code{ideasToTest_round2.md}; we checked the cited works we relied on. (2) \emph{Experiments:} it wrote the dev harness, the agent variants (cell 7) and the analysis scripts, launched runs on our machine, and analysed the logs, under rules we set (paired designs, fresh confirmation, no simulator state in the agent); every number traces to a results file and an entry in \code{notesForRunning.md}. (3) \emph{Evaluation:} it added the \code{--agent-source} flag to \code{evaluate.py} and summarised the official run. (4) \emph{Writing:} it drafted \code{finalResults.md}, this report and its figure script (\code{report/scripts/make_figures.py}). Team members chose directions, reviewed the code and results, and edited the text; we take responsibility for all content.
+
+% ======================================================================
+\begin{thebibliography}{10}\small
+\bibitem{chen2024diffusionforcing} B.~Chen, D.~Mart\'i~Mons\'o, Y.~Du, M.~Simchowitz, R.~Tedrake, V.~Sitzmann. Diffusion Forcing: Next-token prediction meets full-sequence diffusion. \emph{NeurIPS}, 2024.
+\bibitem{bar2025nwm} A.~Bar, G.~Zhou, D.~Tran, T.~Darrell, Y.~LeCun. Navigation world models. \emph{CVPR}, 2025.
+\bibitem{zhou2025dinowm} G.~Zhou, H.~Pan, Y.~LeCun, L.~Pinto. DINO-WM: World models on pre-trained visual features enable zero-shot planning. \emph{ICML}, 2025.
+\bibitem{liu2025bid} Y.~Liu, J.~I.~Hamid, A.~Xie, Y.~Lee, M.~Du, C.~Finn. Bidirectional decoding: Improving action chunking via closed-loop resampling. \emph{ICLR}, 2025.
+\bibitem{hafner2019planet} D.~Hafner et al. Learning latent dynamics for planning from pixels. \emph{ICML}, 2019.
+\bibitem{williams2017mppi} G.~Williams et al. Information theoretic MPC for model-based reinforcement learning. \emph{ICRA}, 2017.
+\bibitem{pinneri2020icem} C.~Pinneri et al. Sample-efficient cross-entropy method for real-time planning. \emph{CoRL}, 2020.
+\bibitem{gal2016dropout} Y.~Gal, Z.~Ghahramani. Dropout as a Bayesian approximation. \emph{ICML}, 2016.
+\bibitem{lewm} L.~Maes et al. LeWM reference implementation. \url{https://github.com/lucas-maes/le-wm}, 2026. (Architecture source of the course world model.)
+\end{thebibliography}
+
+% ======================================================================
+\onecolumn
+\appendix
+\section{Reproducing every number}
+\label{app:repro}
+Code: \repo{} (branch \code{main}, commit \code{fe0b867} or later). All result files below are committed.
+
+\paragraph{Official benchmark (Table~\ref{tab:official}, Fig.~\ref{fig:official}).} From the repo root, with the three downloaded files in place:
+\begin{verbatim}
+python -m assignment.training.planning.evaluate \
+  checkpoints/policy/df-smwm-c1-sigma04/policy.pt \
+  --world-model checkpoints/jepa/smwm-c3/model.pt \
+  --kind goal --goals dataset/goals/scripted-val300-every80/goals.npz \
+  --scenes 300 --target-count 4 --horizon 1795 --sample-seeds 0 2 3 \
+  --configs '{"candidates":16,"generate":16,"execute":1,"tau":0.25}' \
+  --agent-source assignment/planning/colab.ipynb \
+  --gpus 0,1 --workers 32 --out-dir runs/official-val300
+\end{verbatim}
+Outputs: \code{runs/official-val300/*.json} (one report per seed; the \code{evaluate.py} JSONs required for the bonus), \code{*.episodes.jsonl}, \code{run.log}, \code{summary.txt}. Paired statistics and bootstrap CIs: \code{python runs/dev/harness/official_summary.py} (needs the authors' baseline reports from the Hugging Face model repo, \code{eval/planning-val300/}).
+
+\paragraph{Compute ratio (Section~\ref{sec:compute}).} \code{runs/official-val300-timing/run_timing.sh}: the same command with \code{--scenes 3 --sample-seeds 0 --workers 1} on one idle GPU, once without \code{--agent-source} (baseline) and once with it. Results in \code{runs/official-val300-timing/baseline/} and \code{.../final_H/}.
+
+\paragraph{Experiments A and B, failure analysis (Tables~\ref{tab:changes}--\ref{tab:ladder}, Figs.~\ref{fig:ablation}--\ref{fig:failures}).} Development arms were run with our harness (\code{runs/dev/harness/nbeval3.py}), which executes cell 7 verbatim inside a copy of the notebook's run loop; per-episode results are in \code{runs/dev/results/<arm>.jsonl} and every arm, its cell file (\code{runs/dev/cells/}) and its result are logged in \code{notesForRunning.md}. Key arms: \code{r8_F_sm_a}, \code{r8_F_sm_s0b}, \code{r8_F_sm_s1} (\fH); \code{r9_H_noplan_a} (\fH{} with $K=1$); \code{r6_E_coh10_*} (\fF); \code{r4_ctrl}, \code{s5_c7_n4}, \code{s5_c7_n8}, \code{r2_noplan} ($K$ sweep). All figures and the numbers in this report that are computed from files: \code{python report/scripts/make_figures.py}.
+
+\paragraph{Leave-one-out and $K$ sweep through the official evaluator.} Each switch of \fH{} is a keyword, e.g.\ (100 scenes, seed 0):
+\begin{verbatim}
+python -m assignment.training.planning.evaluate <policy.pt> --world-model <model.pt> \
+  --kind goal --goals <goals.npz> --scenes 100 --target-count 4 --horizon 1795 --sample-seeds 0 \
+  --agent-source assignment/planning/colab.ipynb \
+  --configs '{"candidates":16,"generate":16,"execute":1,"tau":0.25,"stage_move":false}' \
+            '{"candidates":16,"generate":16,"execute":1,"tau":0.25,"escape":null}' \
+            '{"candidates":16,"generate":16,"execute":1,"tau":0.25,"stage_jump":false}' \
+            '{"candidates":16,"generate":16,"execute":1,"tau":0.25,"inv_penalty":0}' \
+            '{"candidates":16,"generate":16,"execute":1,"tau":0.25,"coherence":0}' \
+            '{"candidates":4,"generate":16,"execute":1,"tau":0.25}' \
+            '{"candidates":8,"generate":16,"execute":1,"tau":0.25}'
+\end{verbatim}
+
+\section{Development process}
+Nine rounds over six days (23--28 November 2026): $\approx$7{,}800 simulated episodes in 183 runs and 81 cell variants. Round 1 tuned the planner's knobs (nothing beat noise on held-out scenes; bf16 gave free speed). Round 2 diagnosed with privileged logs (box-blind latent; grasp failures cause the ``box-2 cliff''; stuck episodes are idle). Round 3 found the stall escape and confirmed the stage jump, and the simulator oracle showed selection has no headroom. Rounds 4--6 found that every change leaning on the latent's ranking hurt, while two guard terms helped. Round 7 measured grasp misalignment in the images but could not correct it. Round 8 changed the question from \emph{which chunk} to \emph{where the policy starts each grasp}, giving the stage move. Round 9 exhausted the remaining training-free ideas on releases. We decided not to train: it would leave the planning track, and the best learned add-on we costed had an estimated ceiling of $\approx$3.3 boxes. Full details: \code{finalResults.md} and \code{notesForRunning.md}.
+
+\end{document}
