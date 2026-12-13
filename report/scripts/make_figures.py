@@ -117,6 +117,7 @@ def timing():
     macro('BaseMsCall', f"{out['baseline']['call']:.0f}")
     macro('OursMsCall', f"{out['final_H']['call']:.0f}")
     macro('RatioCall', f"{out['final_H']['call'] / out['baseline']['call']:.2f}")
+    macro('SpeedupCall', f"{out['baseline']['call'] / out['final_H']['call']:.1f}")
     return out, r_ep
 
 
